@@ -1,0 +1,272 @@
+# Invenio RDM Installation
+
+You can install and manage your Invenio RDM instance by using the new `Invenio CLI`. The package is available in [PyPi](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
+
+``` console
+$ pip install invenio-cli
+```
+
+*Note: The CLI is still in alpha release.*
+
+For completeness you can find below the list of commands and options provided by the CLI. However, this document will guide you through all the steps needed to run your instance, and even perform a simple customization.
+
+``` console
+$ invenio-cli --help
+Usage: invenio-cli [OPTIONS] COMMAND [ARGS]...
+
+  Initialize CLI context.
+
+Options:
+  --flavour [RDM]
+  --help           Show this message and exit.
+
+Commands:
+  build    Locks the dependencies and builds the corresponding docker images.
+  destroy  Removes all associated resources (containers, images, volumes).
+  init     Initializes the application according to the chosen flavour.
+  run      Starts the application server.
+  setup    Sets up the application for the first time (DB, ES, queue, etc.).
+  upgrade  Upgrades the current application to the specified newer version.
+
+```
+
+Each one of the commands also has implemented help text for each of the possible paramenters.
+
+## Bootstrap your instance
+
+For now the only available flavour is RDM (Research Data Management). In the future there will be others, for example ILS (Integrated Library System).
+
+### Initialize file system
+
+Running the `init` command, after introducing the requested configuration values, will create the necessary files and folders in your working directory.
+
+The CLI will require the following data:
+- Project name
+- Project short name
+- Project website
+- Github repository
+- Description
+- Author name
+- Author email
+- Year
+- To select one of the three avaialble storage systems
+- To select the version of Elasticsearch
+
+And finally it will generate a test private key.
+
+``` console
+$ invenio-cli --flavour=RDM init
+Initializing RDM application...
+project_name [My Site]: Demo RDM
+project_shortname [demo-rdm]: 
+project_site [demo-rdm.com]: 
+github_repo [demo-rdm/demo-rdm]: 
+description [Invenio RDM Demo RDM Instance]: Invenio RDM Demo Instance
+author_name [CERN]: 
+author_email [info@demo-rdm.com]: 
+year [2019]: 
+Select database:
+1 - postgresql
+2 - mysql
+3 - sqlite
+Choose from 1, 2, 3 (1, 2, 3) [1]: 1
+Select elasticsearch:
+1 - 7
+2 - 6
+Choose from 1, 2 (1, 2) [1]: 2
+-------------------------------------------------------------------------------
+
+Generating SSL certificate and private key for testing....
+Can't load /home/ppanero/.rnd into RNG
+140087695000000:error:2406F079:random number generator:RAND_load_file:Cannot open file:../crypto/rand/randfile.c:88:Filename=/home/ppanero/.rnd
+Generating a RSA private key
+...........................++++
+...........................................++++
+writing new private key to 'docker/nginx/test.key'
+-----
+-------------------------------------------------------------------------------
+```
+
+
+As it can be seen the CLI not only created the instance directory, but also a `.invenio` file. This file contains some configuration needed for the CLI. Mainly the flavour (RDM) and the absolute path of where the instance was initialized.
+
+``` console
+$ ls -la
+.
+..
+demo-rdm/
+.invenio
+```
+
+Finally, observe the generated files. A full description on each of them can be found in the [RFC](https://github.com/inveniosoftware/rfcs/pull/4)
+``` console
+$ ls -la demo-rdm/
+.
+..
+demo-rdm.key
+docker/
+docker-compose.dev.yml
+docker-compose.yml
+Dockerfile
+Dockerfile.base
+docker-services.yml
+INSTALL.rst
+invenio.cfg
+Pipfile
+README.rst
+scripts/
+setup.py
+```
+
+## Deploy your instance
+
+The CLI supports two deployment modes: development, which is the default, and *semi*-production. This document will guide you through de deployment of a development instance.
+
+### Build the docker images
+
+No matter which environment you are building, the first step will be to lock the dependencies. For that the `--lock` flag is passed. This will create a lock file with the current version of the dependencies, allowing you to control them using some VCS technology.
+
+To build the images needed for a development environment, the ``--dev`` flag is used. This will build the images specified int he `demo-rmd/docker-compose.dev.yml`.
+
+*Note*: The following output has been shortened to improve readability*
+
+``` console
+$ invenio-cli build --dev --lock
+Building RDM application...
+Locking dependencies...
+[...]
+Bootstrapping development server...
+[...]
+Successfully installed demo-rdm
+[...]
+Created, installed and built webpack project.
+Creating development services...
+Creating network "demordm_default" with the default driver
+Creating demordm_mq_1 ... 
+Creating demordm_es_1 ... 
+Creating demordm_cache_1 ... 
+Creating demordm_db_1 ... 
+Creating demordm_es_1 ... done
+Creating demordm_cache_1 ... done
+Creating demordm_db_1 ... done
+Creating demordm_cache_1
+```
+
+*Note: both flags are enabled by default. The have been used for completeness*
+
+As a result, four images (Redis, PostreSQL, RabbitMQ and Elasticsaerch) have been built.
+
+### Run the instance
+
+Once the images have been built they just need to run. For that the `run` command is executed. Use `--bg` to run the containers in detached mode, to avoid the flood of logs.
+
+``` console
+t$ invenio-cli run --dev --bg
+Starting/Stopping server for RDM application...
+Starting demordm_mq_1 ... 
+Starting demordm_mq_1
+Starting demordm_es_1 ... 
+Starting demordm_es_1
+Starting demordm_cache_1 ... 
+Starting demordm_cache_1
+Starting demordm_db_1 ... 
+Starting demordm_cache_1 ... done
+Courtesy Notice: Pipenv found itself running within a virtual environment, so it will automatically use that environment, instead of creating its own for any project. You can set PIPENV_IGNORE_VIRTUALENVS=1 to force pipenv to ignore that environment and create its own instead. You can set PIPENV_VERBOSITY=-1 to suppress this warning.
+Courtesy Notice: Pipenv found itself running within a virtual environment, so it will automatically use that environment, instead of creating its own for any project. You can set PIPENV_IGNORE_VIRTUALENVS=1 to force pipenv to ignore that environment and create its own instead. You can set PIPENV_VERBOSITY=-1 to suppress this warning.
+[2019-10-11 15:09:04,273] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm = invenio_app_rdm.config
+ * Environment: development
+ * Debug mode: on
+[2019-10-11 15:09:06,093] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm = invenio_app_rdm.config
+ * Running on https://127.0.0.1:5000/ (Press CTRL+C to quit)
+ * Restarting with stat
+[2019-10-11 15:09:10,803] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm = invenio_app_rdm.config
+ * Debugger is active!
+ * Debugger PIN: 231-340-157
+
+```
+
+Note that the Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)):
+
+``` console
+sudo sysctl -w vm.max_map_count=262144
+```
+
+### Setup the DB, ES and others
+
+Since we are running the Flask application in foreground (but the service containers in background). We need to open another terminal. Now we need to initialize the database, the indices and so on. For this we can use the `setup` command. Note that this command is only needed once. Afterwards you can stop (not destroy) your instance and start again, and your data will still be there.
+
+``` console
+$ invenio-cli setup
+
+Cache cleared
+Destroying database postgresql+psycopg2://demo-rdm:demo-rdm@localhost/demo-rdm
+Creating database postgresql+psycopg2://demo-rdm:demo-rdm@localhost/demo-rdm
+Creating all tables!
+  [####################################]  100%   
+Created all tables!
+Destroying indexes...
+Creating indexes...
+records  [####################################]  100%                         
+Putting templates...
+Indexing queue has been initialized.
+Indexing queue has been purged.
+default-location
+Role "admin" created successfully.
+```
+
+### Have fun!
+
+Now is your turn to act. You can interact with the respository via the RESTful API:
+
+``` console
+$ curl -k -XGET https://localhost:5000/api/records/ | jq .
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   211  100   211    0     0   4057      0 --:--:-- --:--:-- --:--:--  4057
+{
+  "aggregations": {
+    "type": {
+      "buckets": [],
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0
+    }
+  },
+  "hits": {
+    "hits": [],
+    "total": 0
+  },
+  "links": {
+    "self": "https://localhost:5000/api/records/?sort=mostrecent&size=10&page=1"
+  }
+}
+```
+
+Alternatively, you can use the web UI. However, note that is not yet supported and it might break. To use it navigate to [*https://localhots:5000/*](https://localhots:5000). Note that you might need to accept the SSL exception since it's using a test certificate.
+
+## Destroy the instance
+
+Finally we need to stop the instance and destroy it. This will take us to a clean state. Note that it only destroyes containers and images, it does nos destroy the initialized files.
+
+Stop the application:
+``` console
+^C
+worker: Hitting Ctrl+C again will terminate all running tasks!
+SIGINT, stopping server...
+
+worker: Warm shutdown (MainProcess)
+Stopping demordm_db_1    ... done
+Stopping demordm_mq_1    ... done
+Stopping demordm_cache_1 ... done
+Stopping demordm_es_1    ... done
+```
+
+Destroy the containers:
+``` console
+invenio-cli destroy --dev
+Destroying RDM application...
+Removing demordm_db_1    ... done
+Removing demordm_mq_1    ... done
+Removing demordm_cache_1 ... done
+Removing demordm_es_1    ... done
+Removing network demordm_default
+```
