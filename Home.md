@@ -1,4 +1,4 @@
-# InvenioRDM Installation
+# InvenioRDM Installation (preview)
 
 You can install and manage your InvenioRDM instance by using the new `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
 
