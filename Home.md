@@ -1,6 +1,6 @@
-# Invenio RDM Installation
+# InvenioRDM Installation
 
-You can install and manage your Invenio RDM instance by using the new `Invenio CLI`. The package is available in [PyPi](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
+You can install and manage your InvenioRDM instance by using the new `Invenio CLI`. The package is available in [PyPi](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
 
 ``` console
 $ pip install invenio-cli
@@ -8,7 +8,7 @@ $ pip install invenio-cli
 
 *Note: The CLI is still in alpha release.*
 
-For completeness you can find below the list of commands and options provided by the CLI. However, this document will guide you through all the steps needed to run your instance, and even perform a simple customization.
+For completeness, you can find below the list of commands and options provided by the CLI. However, this document will guide you through all the steps needed to run your instance, and even perform simple customization.
 
 ``` console
 $ invenio-cli --help
@@ -30,11 +30,11 @@ Commands:
 
 ```
 
-Each one of the commands also has implemented help text for each of the possible paramenters.
+Each one of the commands also has implemented help text for each of the possible parameters.
 
 ## Bootstrap your instance
 
-For now the only available flavour is RDM (Research Data Management). In the future there will be others, for example ILS (Integrated Library System).
+For now, the only available flavour is RDM (Research Data Management). In the future, there will be others, for example, ILS (Integrated Library System).
 
 ### Initialize file system
 
@@ -49,10 +49,10 @@ The CLI will require the following data:
 - Author name
 - Author email
 - Year
-- To select one of the three avaialble storage systems
+- To select one of the three available storage systems
 - To select the version of Elasticsearch
 
-And finally it will generate a test private key.
+And finally, it will generate a test private key.
 
 ``` console
 $ invenio-cli --flavour=RDM init
@@ -61,7 +61,7 @@ project_name [My Site]: Demo RDM
 project_shortname [demo-rdm]: 
 project_site [demo-rdm.com]: 
 github_repo [demo-rdm/demo-rdm]: 
-description [Invenio RDM Demo RDM Instance]: Invenio RDM Demo Instance
+description [InvenioRDM Demo RDM Instance]: InvenioRDM Demo Instance
 author_name [CERN]: 
 author_email [info@demo-rdm.com]: 
 year [2019]: 
@@ -88,7 +88,7 @@ writing new private key to 'docker/nginx/test.key'
 ```
 
 
-As it can be seen the CLI not only created the instance directory, but also a `.invenio` file. This file contains some configuration needed for the CLI. Mainly the flavour (RDM) and the absolute path of where the instance was initialized.
+As it can be seen the CLI not only created the instance directory but also a `.invenio` file. This file contains some configuration needed for the CLI. Mainly the flavour (RDM) and the absolute path of where the instance was initialized.
 
 ``` console
 $ ls -la
@@ -152,13 +152,13 @@ Creating demordm_db_1 ... done
 Creating demordm_cache_1
 ```
 
-*Note: both flags are enabled by default. The have been used for completeness*
+*Note: both flags are enabled by default. They have been used for completeness*
 
-As a result, four images (Redis, PostreSQL, RabbitMQ and Elasticsaerch) have been built.
+As a result, four images (Redis, PostgreSQL, RabbitMQ and Elasticsaerch) have been built.
 
 ### Run the instance
 
-Once the images have been built they just need to run. For that the `run` command is executed. Use `--bg` to run the containers in detached mode, to avoid the flood of logs.
+Once the images have been built they just need to run. For that, the `run` command is executed. Use `--bg` to run the containers in detached mode, to avoid the flood of logs.
 
 ``` console
 t$ invenio-cli run --dev --bg
@@ -193,7 +193,7 @@ sudo sysctl -w vm.max_map_count=262144
 
 ### Setup the DB, ES and others
 
-Since we are running the Flask application in foreground (but the service containers in background). We need to open another terminal. Now we need to initialize the database, the indices and so on. For this we can use the `setup` command. Note that this command is only needed once. Afterwards you can stop (not destroy) your instance and start again, and your data will still be there.
+Since we are running the Flask application in the foreground (but the service containers in the background). We need to open another terminal. Now we need to initialize the database, the indices and so on. For this, we can use the `setup` command. Note that this command is only needed once. Afterwards, you can stop (not destroy) your instance and start again, and your data will still be there.
 
 ``` console
 $ invenio-cli setup
@@ -216,7 +216,7 @@ Role "admin" created successfully.
 
 ### Have fun!
 
-Now is your turn to act. You can interact with the respository via the RESTful API:
+Now is your turn to act. You can interact with the repository via the RESTful API:
 
 ``` console
 $ curl -k -XGET https://localhost:5000/api/records/ | jq .
@@ -245,7 +245,7 @@ Alternatively, you can use the web UI. However, note that is not yet supported a
 
 ## Destroy the instance
 
-Finally we need to stop the instance and destroy it. This will take us to a clean state. Note that it only destroyes containers and images, it does nos destroy the initialized files.
+Finally, we need to stop the instance and destroy it. This will take us to a clean state. Note that it only destroys containers and images, it does not destroy the initialized files.
 
 Stop the application:
 ``` console
