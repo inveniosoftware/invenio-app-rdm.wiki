@@ -242,6 +242,29 @@ $ curl -k -XGET https://localhost:5000/api/records/ | jq .
 
 Alternatively, you can use the web UI. However, note that is not yet supported and it might break. To use it navigate to [*https://localhots:5000/*](https://localhots:5000). Note that you might need to accept the SSL exception since it's using a test certificate.
 
+## Customization
+
+For this release (alpha1) you can perform a simple customization, changing the logo. In order to do so, you only need to perform two steps:
+
+1. Copy your desired logo to `static/images/logo.svg`. Take into account that for now the name has to be `logo.svg`. This will be configurable in future releases.
+
+``` bash
+$ cp new_log.svg demo-rdm/static/images/logo.svg
+```
+
+2. Rebuild the instance assets (Note that you can avoid locking dependencies now, since it was done before):
+
+``` bash
+$ invenio-cli build --dev --pre
+```
+
+3. Relaunch your instance:
+
+``` bash
+$ invenio-cli run --dev --bg
+```
+
+And voila! the logo has been changed!
 ## Destroy the instance
 
 Finally, we need to stop the instance and destroy it. This will take us to a clean state. Note that it only destroys containers and images, it does not destroy the initialized files.
