@@ -125,12 +125,12 @@ The CLI supports two deployment modes: development, which is the default, and *s
 
 No matter which environment you are building, the first step will be to lock the dependencies. For that the `--lock` flag is passed. This will create a lock file with the current version of the dependencies, allowing you to control them using some VCS technology.
 
-To build the images needed for a development environment, the ``--dev`` flag is used. This will build the images specified int he `demo-rmd/docker-compose.dev.yml`.
+To build the images needed for a development environment, the ``--dev`` flag is used. This will build the images specified int he `demo-rmd/docker-compose.dev.yml`. In addition, there is a need to add ``--pre`` in order to allow pipenv to install alpha releases, since many packages of the Invenio RDM development are now in this phase.
 
 *Note*: The following output has been shortened to improve readability*
 
 ``` console
-$ invenio-cli build --dev --lock
+$ invenio-cli build --dev --pre --lock
 Building RDM application...
 Locking dependencies...
 [...]
