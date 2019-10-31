@@ -103,7 +103,6 @@ Finally, observe the generated files. A full description on each of them can be 
 $ ls -la demo-rdm/
 .
 ..
-demo-rdm.key
 docker/
 docker-compose.dev.yml
 docker-compose.yml
@@ -115,7 +114,7 @@ invenio.cfg
 Pipfile
 README.rst
 scripts/
-setup.py
+static/
 ```
 
 ## Deploy your instance
