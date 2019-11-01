@@ -1,14 +1,14 @@
 # InvenioRDM Installation (preview)
 
-You can install and manage your InvenioRDM instance by using the new `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
+You can install and manage your Invenio RDM instance by using the new `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
 
 ``` console
 $ pip install invenio-cli
 ```
 
-*Note: The CLI is still in alpha release.*
+*Note: The CLI is still in alpha release. The lower working version is currently **v1.0.0a2***
 
-For completeness, you can find below the list of commands and options provided by the CLI. However, this document will guide you through all the steps needed to run your instance, and even perform simple customization.
+For completeness, you can find below the list of commands and options provided by the CLI. However, this document will guide you through all the steps needed to run your instance, and even perform a simple customization.
 
 ``` console
 $ invenio-cli --help
@@ -104,8 +104,8 @@ $ ls -la demo-rdm/
 .
 ..
 docker/
-docker-compose.dev.yml
 docker-compose.yml
+docker-compose.full.yml
 Dockerfile
 Dockerfile.base
 docker-services.yml
@@ -117,15 +117,23 @@ static/
 ```
 **Note**: The `scripts` folder is there temporarily. It will disappear in upcoming versions. Instead all functionality will be ported to the CLI itself.
 
+**Known issues**:
+
+- If the instance folder already exists, cookiecutter will only detect it at the end ([#21](https://github.com/inveniosoftware/invenio-cli/issues/21)).
+- If an instance was already created in the same folder, the CLI will not be able to override the configuration ([#20](https://github.com/inveniosoftware/invenio-cli/issues/20)).
+
 ## Deploy your instance
 
-The CLI supports two deployment modes: development, which is the default, and *semi*-production. This document will guide you through de deployment of a development instance.
+The CLI supports two deployment modes: development and *semi*-production. This document will focus on deploying a development instance. 
+However, unless specified, a *semi*-production instance could be deployed by changing the `--dev` flag by `--prod`.
 
 ### Build the docker images
 
-No matter which environment you are building, the first step will be to lock the dependencies. For that the `--lock` flag is passed. This will create a lock file with the current version of the dependencies, allowing you to control them using some VCS technology.
+No matter which environment you are building, the first step will be to lock the dependencies. For that the `--lock` flag is passed. This will create a 
+lock file with the current version of the dependencies, allowing you to control them using some VCS technology.
 
-To build the images needed for a development environment, the ``--dev`` flag is used. This will build the images specified int he `demo-rmd/docker-compose.dev.yml`. In addition, there is a need to add ``--pre`` in order to allow pipenv to install alpha releases, since many packages of the Invenio RDM development are now in this phase.
+To build the images needed for a development environment, the ``--dev`` flag is used. This will build the images specified int he `demo-rmd/docker-compose.yml`. 
+In addition, we need to add ``--pre`` in order to allow pipenv to install alpha releases, since many packages of the Invenio RDM development are now in this phase. If you are running the ``--prod`` build, be patient, the docker images might take some time to build. In future versions we will improve the experience of this step.
 
 *Note*: The following output has been shortened to improve readability*
 
@@ -151,9 +159,9 @@ Creating demordm_db_1 ... done
 Creating demordm_cache_1
 ```
 
-*Note: both flags are enabled by default. They have been used for completeness*
+*Note: both `--dev` and `--lock` are enabled by default. They have been used for completeness*
 
-As a result, four images (Redis, PostgreSQL, RabbitMQ and Elasticsaerch) have been built.
+As a result, four images (Redis, PostgreSQL, RabbitMQ and Elasticsearch) have been built.
 
 ### Run the instance
 
@@ -170,8 +178,11 @@ Starting demordm_cache_1 ...
 Starting demordm_cache_1
 Starting demordm_db_1 ... 
 Starting demordm_cache_1 ... done
-Courtesy Notice: Pipenv found itself running within a virtual environment, so it will automatically use that environment, instead of creating its own for any project. You can set PIPENV_IGNORE_VIRTUALENVS=1 to force pipenv to ignore that environment and create its own instead. You can set PIPENV_VERBOSITY=-1 to suppress this warning.
-Courtesy Notice: Pipenv found itself running within a virtual environment, so it will automatically use that environment, instead of creating its own for any project. You can set PIPENV_IGNORE_VIRTUALENVS=1 to force pipenv to ignore that environment and create its own instead. You can set PIPENV_VERBOSITY=-1 to suppress this warning.
+Courtesy Notice: Pipenv found itself running within a virtual environment, so it will automatically use that environment, 
+    instead of creating its own for any project. You can set PIPENV_IGNORE_VIRTUALENVS=1 to force pipenv to ignore that environment and create its own instead. 
+    You can set PIPENV_VERBOSITY=-1 to suppress this warning.
+Courtesy Notice: Pipenv found itself running within a virtual environment, so it will automatically use that environment, instead of creating its own for any project. 
+    You can set PIPENV_IGNORE_VIRTUALENVS=1 to force pipenv to ignore that environment and create its own instead. You can set PIPENV_VERBOSITY=-1 to suppress this warning.
 [2019-10-11 15:09:04,273] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm = invenio_app_rdm.config
  * Environment: development
  * Debug mode: on
@@ -184,11 +195,14 @@ Courtesy Notice: Pipenv found itself running within a virtual environment, so it
 
 ```
 
-Note that the Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)):
+**Known issues**:
 
+- The Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)):
 ``` console
 sudo sysctl -w vm.max_map_count=262144
 ```
+- The worker might take a few tries to connect to the RabbitMQ container. Check this [issue](https://github.com/inveniosoftware/cookiecutter-invenio-rdm/issues/10) for more info.
+
 
 ### Setup the DB, ES and others
 
@@ -242,6 +256,8 @@ $ curl -k -XGET https://localhost:5000/api/records/ | jq .
 
 Alternatively, you can use the web UI. However, note that is not yet supported and it might break. To use it navigate to [*https://localhots:5000/*](https://localhots:5000). Note that you might need to accept the SSL exception since it's using a test certificate.
 
+If you deployed the *semi*-production environment, the url should not contain the port ([*https://localhots/*](https://localhots)).
+
 ## Customization
 
 For this release (alpha1) you can perform a simple customization, changing the logo. In order to do so, you only need to perform two steps:
@@ -255,8 +271,11 @@ $ cp new_log.svg demo-rdm/static/images/logo.svg
 2. Rebuild the instance assets (Note that you can avoid locking dependencies now, since it was done before):
 
 ``` bash
-$ invenio-cli build --dev --pre
+$ invenio-cli build --dev --pre --skip-lock
 ```
+
+If you run the *semi*-production instance, you might want to also avoid rebuilding the base image since it is not required. For that use the `--skip-base` flag. In case that you just want to rebuild the base image, you can use ``--skip-app``.
+
 
 3. Relaunch your instance:
 
@@ -265,6 +284,11 @@ $ invenio-cli run --dev --bg
 ```
 
 And voila! the logo has been changed!
+
+**Known issues**
+
+- Due to the initialization of the volumes, when running the *semi*-production environment the static files are not updated correctly. We will fix this soon!
+
 ## Destroy the instance
 
 Finally, we need to stop the instance and destroy it. This will take us to a clean state. Note that it only destroys containers and images, it does not destroy the initialized files.
