@@ -232,6 +232,9 @@ Role "admin" created successfully.
 Now is your turn to act. You can interact with the repository via the RESTful API:
 
 ``` console
+$ pipenv run invenio rdm-records fake
+Creating demo records...
+Created records!
 $ curl -k -XGET https://localhost:5000/api/records/ | jq .
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -245,8 +248,8 @@ $ curl -k -XGET https://localhost:5000/api/records/ | jq .
     }
   },
   "hits": {
-    "hits": [],
-    "total": 0
+    "hits": [{"created":"2019-11-01T19:18:49.070162+00:00", ...}],
+    "total": 10
   },
   "links": {
     "self": "https://localhost:5000/api/records/?sort=mostrecent&size=10&page=1"
