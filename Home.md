@@ -109,13 +109,13 @@ docker-compose.yml
 Dockerfile
 Dockerfile.base
 docker-services.yml
-INSTALL.rst
 invenio.cfg
 Pipfile
 README.rst
 scripts/
 static/
 ```
+**Note**: The `scripts` folder is there temporarily. It will disappear in upcoming versions. Instead all functionality will be ported to the CLI itself.
 
 ## Deploy your instance
 
