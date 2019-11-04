@@ -39,16 +39,16 @@ For now, the only available flavour is RDM (Research Data Management). In the fu
 Running the `init` command and passing the requested configuration values will create the necessary files and folders in your working directory.
 
 The CLI will require the following data:
-- Project name
-- Project short name
-- Project website
-- Github repository
-- Description
-- Author name
-- Author email
-- Year
-- To select one of the three available storage systems
-- To select the version of Elasticsearch
+- Project name: Title of your project with space allowed (project name for humans)
+- Project short name: Hyphenated and lowercased title or one word (project name for machine)
+- Project website: URL where the project will be deployed
+- Github repository: Repository in format `<owner>/<code repository>`
+- Description: Short description of project
+- Author name: Your name or that of your organization
+- Author email: Email for communication
+- Year: The current year
+- One of the three available storage systems: postgresql (default), mysql or sqlite
+- The version of Elasticsearch: 7 (default) or 6
 
 And finally, it will generate a test private key.
 
