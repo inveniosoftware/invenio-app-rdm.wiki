@@ -36,7 +36,7 @@ For now, the only available flavour is RDM (Research Data Management). In the fu
 
 ### Initialize your file system
 
-Running the `init` command, after introducing the requested configuration values, will create the necessary files and folders in your working directory.
+Running the `init` command and passing the requested configuration values will create the necessary files and folders in your working directory.
 
 The CLI will require the following data:
 - Project name
