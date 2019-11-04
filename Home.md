@@ -92,7 +92,7 @@ demo-rdm/
 
 As it can be seen the CLI not only created the instance directory but also a `.invenio` file. This file contains some configuration needed for the CLI. Mainly the flavour (RDM) and the absolute path where the instance was initialized.
 
-Finally, observe the generated files. A full description on each of them can be found in the [RFC](https://github.com/inveniosoftware/rfcs/pull/4)
+Finally, observe the generated files. A full description of each of them can be found in the [RFC](https://github.com/inveniosoftware/rfcs/pull/4)
 ``` console
 $ ls -la demo-rdm/
 .
@@ -119,14 +119,14 @@ static/
 ## Deploy your instance
 
 The CLI supports two deployment modes: development and *semi*-production. This document will focus on deploying a development instance. 
-However, unless specified, a *semi*-production instance could be deployed by changing the `--dev` flag by `--prod`.
+However, unless specified, a *semi*-production instance could be deployed by changing the `--dev` flag to `--prod`.
 
 ### Build the docker images
 
 No matter which environment you are building, the first step will be to lock the dependencies. For that the `--lock` flag is passed. This will create a 
-lock file with the current version of the dependencies, allowing you to control them using some VCS technology.
+lock file with the current version of the dependencies, allowing you to control them using some version control technology.
 
-To build the images needed for a development environment, the ``--dev`` flag is used. This will build the images specified int he `demo-rmd/docker-compose.yml`. 
+To build the images needed for a development environment, the `--dev` flag is used. This will build the images specified in the `demo-rmd/docker-compose.yml`. 
 In addition, we need to add ``--pre`` in order to allow pipenv to install alpha releases, since many packages of the Invenio RDM development are now in this phase. If you are running the ``--prod`` build, be patient, the docker images might take some time to build. In future versions we will improve the experience of this step.
 
 *Note*: The following output has been shortened to improve readability*
