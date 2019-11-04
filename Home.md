@@ -30,7 +30,7 @@ Commands:
 
 ```
 
-Each one of the commands also has implemented help text for each of the possible parameters.
+Further help text is available for each command.
 
 ## Bootstrap your instance
 
