@@ -232,7 +232,7 @@ Role "admin" created successfully.
 Now is your turn to act. You can interact with the repository via the RESTful API:
 
 ``` console
-$ pipenv run invenio rdm-records fake
+$ pipenv run invenio rdm-records demo
 Creating demo records...
 Created records!
 $ curl -k -XGET https://localhost:5000/api/records/ | jq .
