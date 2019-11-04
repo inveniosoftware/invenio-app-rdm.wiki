@@ -30,8 +30,6 @@ Commands:
 
 ```
 
-Further help text is available for each command.
-
 ## Bootstrap your instance
 
 For now, the only available flavour is RDM (Research Data Management). In the future, there will be others, for example, ILS (Integrated Library System).
