@@ -83,18 +83,14 @@ Generating a RSA private key
 writing new private key to 'docker/nginx/test.key'
 -----
 -------------------------------------------------------------------------------
-```
-
-
-As it can be seen the CLI not only created the instance directory but also a `.invenio` file. This file contains some configuration needed for the CLI. Mainly the flavour (RDM) and the absolute path of where the instance was initialized.
-
-``` console
 $ ls -la
 .
 ..
 demo-rdm/
 .invenio
 ```
+
+As it can be seen the CLI not only created the instance directory but also a `.invenio` file. This file contains some configuration needed for the CLI. Mainly the flavour (RDM) and the absolute path of where the instance was initialized.
 
 Finally, observe the generated files. A full description on each of them can be found in the [RFC](https://github.com/inveniosoftware/rfcs/pull/4)
 ``` console
