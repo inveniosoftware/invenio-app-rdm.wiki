@@ -153,16 +153,16 @@ Creating demordm_db_1 ... done
 Creating demordm_cache_1
 ```
 
-*Note: both `--dev` and `--lock` are enabled by default. They have been used for completeness*
+*Note: both `--dev` and `--lock` are enabled by default. They have been used for completeness.*
 
 As a result, four images (Redis, PostgreSQL, RabbitMQ and Elasticsearch) have been built.
 
 ### Run the instance
 
-Once the images have been built they just need to run. For that, the `run` command is executed. Use `--bg` to run the containers in detached mode, to avoid the flood of logs.
+Once the images have been built, they just need to run. For that, the `run` command is executed. Use `--bg` to run the containers in detached mode, to avoid the flood of logs.
 
 ``` console
-t$ invenio-cli run --dev --bg
+$ invenio-cli run --dev --bg
 Starting/Stopping server for RDM application...
 Starting demordm_mq_1 ... 
 Starting demordm_mq_1
@@ -191,10 +191,20 @@ Courtesy Notice: Pipenv found itself running within a virtual environment, so it
 
 **Known issues**:
 
-- The Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)):
-``` console
-sudo sysctl -w vm.max_map_count=262144
+- The Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)). On Linux, add the following to ``/etc/sysctl.conf`` on your local machine (host machine):
+
+```console
+# Memory mapped max size set for ElasticSearch
+vm.max_map_count=262144
 ```
+
+On macOS, do the following:
+
+```console
+screen ~/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/tty
+# and in the shell
+sysctl -w vm.max_map_count=262144
+
 - The worker might take a few tries to connect to the RabbitMQ container. Check this [issue](https://github.com/inveniosoftware/cookiecutter-invenio-rdm/issues/10) for more info.
 
 
@@ -221,9 +231,11 @@ default-location
 Role "admin" created successfully.
 ```
 
+**WARNING**: `invenio-cli setup` is a destructive operation. It will destroy and create a new database if we re-run!
+
 ### Have fun!
 
-Now is your turn to act. You can interact with the repository via the RESTful API:
+Now is your turn to act. You can interact with the repository via the RESTful API. First we will create some demo records. Then we will use the API to get them:
 
 ``` console
 $ pipenv run invenio rdm-records demo
@@ -251,36 +263,35 @@ $ curl -k -XGET https://localhost:5000/api/records/ | jq .
 }
 ```
 
-Alternatively, you can use the web UI. However, note that is not yet supported and it might break. To use it navigate to [*https://localhots:5000/*](https://localhots:5000). Note that you might need to accept the SSL exception since it's using a test certificate.
+Alternatively, you can use the web UI. However, that is not yet supported and it might break. To use it, navigate to [*https://localhost:5000/*](https://localhost:5000). Note that you might need to accept the SSL exception since it's using a test certificate.
 
-If you deployed the *semi*-production environment, the url should not contain the port ([*https://localhots/*](https://localhots)).
+If you deployed the *semi*-production environment, the url should not contain the port ([*https://localhost/*](https://localhost)).
 
 ## Customization
 
-For this release (alpha1) you can perform a simple customization, changing the logo. In order to do so, you only need to perform two steps:
+For this release (alpha1) you can perform a simple customization: changing the logo. In order to do so, you only need to perform two steps:
 
 1. Copy your desired logo to `static/images/logo.svg`. Take into account that for now the name has to be `logo.svg`. This will be configurable in future releases.
 
-``` bash
+```console
 $ cp new_log.svg demo-rdm/static/images/logo.svg
 ```
 
 2. Rebuild the instance assets (Note that you can avoid locking dependencies now, since it was done before):
 
-``` bash
+```console
 $ invenio-cli build --dev --pre --skip-lock
 ```
 
-If you run the *semi*-production instance, you might want to also avoid rebuilding the base image since it is not required. For that use the `--skip-base` flag. In case that you just want to rebuild the base image, you can use ``--skip-app``.
-
+If you run the *semi*-production instance, you might want to also avoid rebuilding the base image since it is not required. For that use the `--skip-base` flag. In case you just want to rebuild the base image, you can use ``--skip-app``.
 
 3. Relaunch your instance:
 
-``` bash
+```console
 $ invenio-cli run --dev --bg
 ```
 
-And voila! the logo has been changed!
+And voila! The logo has been changed!
 
 **Known issues**
 
@@ -288,7 +299,7 @@ And voila! the logo has been changed!
 
 ## Destroy the instance
 
-Finally, we need to stop the instance and destroy it. This will take us to a clean state. Note that it only destroys containers and images, it does not destroy the initialized files.
+Finally, we want to stop the instance and destroy it. This will take us to a clean state. Note that it only destroys containers and images, it does not destroy the initialized files.
 
 Stop the application:
 ``` console
