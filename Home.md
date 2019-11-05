@@ -103,8 +103,8 @@ writing new private key to 'docker/nginx/test.key'
 $ ls -la
 .
 ..
-demo-rdm/
 .invenio
+demo-rdm/
 ```
 
 As it can be seen the CLI not only created the instance directory but also a `.invenio` file. This file contains some configuration needed for the CLI. Mainly the flavour (RDM) and the absolute path where the instance was initialized.
