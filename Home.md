@@ -9,7 +9,7 @@ You will follow a set of simple commands (**only four!**) that will allow you to
 
 **What shall be the outcome?**
 
-You should have an instance with ten records in which you can index more records and query them.
+You should have an instance with ten records that you can query through the API.
 
 **What should I be testing?**
 
