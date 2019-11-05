@@ -259,6 +259,7 @@ Role "admin" created successfully.
 Now is your turn to act. You can interact with the repository via the RESTful API. First we will create some demo records:
 
 ``` console
+$ cd demo-rdm  # or the name of your generated project folder
 $ pipenv run invenio rdm-records demo
 Creating demo records...
 Created records!
