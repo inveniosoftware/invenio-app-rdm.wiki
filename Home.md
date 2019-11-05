@@ -290,7 +290,7 @@ Created records!
 Then we will use the API to get them:
 
 ``` console
-$ curl -k -XGET https://localhost:5000/api/records/ | jq .
+$ curl -k -XGET https://localhost:5000/api/records/ | python3 -m json.tool
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
 100   211  100   211    0     0   4057      0 --:--:-- --:--:-- --:--:--  4057
@@ -310,6 +310,12 @@ $ curl -k -XGET https://localhost:5000/api/records/ | jq .
     "self": "https://localhost:5000/api/records/?sort=mostrecent&size=10&page=1"
   }
 }
+```
+You can use [jq](https://github.com/stedolan/jq) for color highlighting:
+
+```console
+$ curl -k -XGET https://localhost:5000/api/records/ | jq .
+...
 ```
 
 Alternatively, you can use the web UI. However, that is not yet supported and it might break. To use it, navigate to [*https://localhost:5000/*](https://localhost:5000). Note that you might need to accept the SSL exception since it's using a test certificate.
