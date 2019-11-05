@@ -254,6 +254,27 @@ Role "admin" created successfully.
 
 **WARNING**: `invenio-cli setup` is a destructive operation. It will destroy and create a new database if we re-run!
 
+We need to do one final manual configuration step before we can use the repository correctly in development mode. We hope to automate that step in future releases. We need to configure our development instance to use our container database:
+
+Copy the line from `docker-services.yml`:
+
+```yaml
+      - "INVENIO_SQLALCHEMY_DATABASE_URI=postgresql+psycopg2://demo-rdm:demo-rdm@db/demo-rdm"
+```
+
+into `invenio.cfg` with the small change below:
+
+```python
+SQLALCHEMY_DATABASE_URI="postgresql+psycopg2://demo-rdm:demo-rdm@localhost/demo-rdm"
+```
+
+Then create a link to this file in your `<path to virtualenv>/var/instance/` folder. Typically `<path to virtualenv>` should be `.venv` folder in `demo-rdm` (or whatever your project name):
+
+```console
+ln -s <path to>/demo-rdm/invenio.cfg <path to virtualenv>/var/instance/invenio.cfg
+```
+**Known issue**: We will make this experience better.
+
 ### Have fun!
 
 Now is your turn to act. You can interact with the repository via the RESTful API. First we will create some demo records:
