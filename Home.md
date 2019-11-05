@@ -148,7 +148,7 @@ lock file with the current version of the dependencies, allowing you to control 
 To build the images needed for a development environment, the `--dev` flag is used. This will build the images specified in the `demo-rmd/docker-compose.yml`. 
 In addition, we need to add ``--pre`` in order to allow pipenv to install alpha releases, since many Invenio RDM packages are now in this phase. If you are running the ``--prod`` build, be patient, the docker images might take some time to build. In future versions we will improve the experience of this step.
 
-*Note*: The following output has been shortened to improve readability.
+**Note**: The following output has been shortened to improve readability.
 
 ``` console
 $ invenio-cli build --dev --pre --lock
@@ -172,7 +172,7 @@ Creating demordm_db_1 ... done
 Creating demordm_cache_1
 ```
 
-*Note: both `--dev` and `--lock` are enabled by default. They have been used for completeness.*
+**Note**: both `--dev` and `--lock` are enabled by default. They have been used for completeness.
 
 As a result, four images (Redis, PostgreSQL, RabbitMQ and Elasticsearch) have been built.
 
@@ -205,7 +205,6 @@ Courtesy Notice: Pipenv found itself running within a virtual environment, so it
 [2019-10-11 15:09:10,803] DEBUG in entrypoint: Loading config for entry point invenio_app_rdm = invenio_app_rdm.config
  * Debugger is active!
  * Debugger PIN: 231-340-157
-
 ```
 
 **Known issues**:
