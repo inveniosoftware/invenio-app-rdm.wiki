@@ -209,7 +209,9 @@ Courtesy Notice: Pipenv found itself running within a virtual environment, so it
 
 **Known issues**:
 
-- The Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)). On Linux, add the following to ``/etc/sysctl.conf`` on your local machine (host machine):
+- The Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)). 
+
+On Linux, add the following to ``/etc/sysctl.conf`` on your local machine (host machine):
 
 ```console
 # Memory mapped max size set for ElasticSearch
