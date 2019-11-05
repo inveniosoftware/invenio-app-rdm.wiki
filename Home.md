@@ -1,4 +1,21 @@
-# InvenioRDM Installation (preview)
+# InvenioRDM Installation Guide (preview)
+
+
+## TL;DR
+
+**What will I be doing?**
+
+You will follow a ser of simple commands (**only four!**) that will allow you to deploy an Invenio RDM instance with a development environment. Yes the guide has more than four commands, but those are for completeness or customization, with four you have an up and running instance.
+
+**What shall be the outcome?**
+
+You should have an instance with ten records in which you can index more records and query them.
+
+**What should I be testing?**
+
+You should test the deployment process of a development environment, the commands work and produce the expected output. Note that there are some small known issues, these are noted at the end of each section. Finally, say that the datamodel is just a preliminar one, the discussion on it will start now so there is no need to comment on it.
+
+## Install the CLI
 
 You can install and manage your Invenio RDM instance by using the new `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
 
@@ -204,6 +221,7 @@ On macOS, do the following:
 screen ~/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/tty
 # and in the shell
 sysctl -w vm.max_map_count=262144
+```
 
 - The worker might take a few tries to connect to the RabbitMQ container. Check this [issue](https://github.com/inveniosoftware/cookiecutter-invenio-rdm/issues/10) for more info.
 
@@ -213,7 +231,7 @@ sysctl -w vm.max_map_count=262144
 Since we are running the Flask application in the foreground (but the service containers in the background). We need to open another terminal. Now we need to initialize the database, the indices and so on. For this, we can use the `setup` command. Note that this command is only needed once. Afterwards, you can stop (not destroy) your instance and start again, and your data will still be there.
 
 ``` console
-$ invenio-cli setup
+$ invenio-cli setup --dev
 
 Cache cleared
 Destroying database postgresql+psycopg2://demo-rdm:demo-rdm@localhost/demo-rdm
@@ -235,12 +253,17 @@ Role "admin" created successfully.
 
 ### Have fun!
 
-Now is your turn to act. You can interact with the repository via the RESTful API. First we will create some demo records. Then we will use the API to get them:
+Now is your turn to act. You can interact with the repository via the RESTful API. First we will create some demo records:
 
 ``` console
 $ pipenv run invenio rdm-records demo
 Creating demo records...
 Created records!
+```
+
+Then we will use the API to get them:
+
+``` console
 $ curl -k -XGET https://localhost:5000/api/records/ | jq .
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
