@@ -262,13 +262,14 @@ Copy the line from `docker-services.yml`:
       - "INVENIO_SQLALCHEMY_DATABASE_URI=postgresql+psycopg2://demo-rdm:demo-rdm@db/demo-rdm"
 ```
 
-into `invenio.cfg` with the small change below:
+into `invenio.cfg` as below:
 
 ```python
+# invenio.cfg
 SQLALCHEMY_DATABASE_URI="postgresql+psycopg2://demo-rdm:demo-rdm@localhost/demo-rdm"
 ```
 
-Then create a link to this file in your `<path to virtualenv>/var/instance/` folder. Typically `<path to virtualenv>` should be `.venv` folder in `demo-rdm` (or whatever your project name):
+Then create a link to this file in your `<path to virtualenv>/var/instance/` folder. Typically `<path to virtualenv>` should be the `.venv` folder in `demo-rdm` (or whatever your project name):
 
 ```console
 ln -s <path to>/demo-rdm/invenio.cfg <path to virtualenv>/var/instance/invenio.cfg
