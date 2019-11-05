@@ -111,7 +111,7 @@ As it can be seen the CLI not only created the instance directory but also a `.i
 
 **Note**: You may be prompted with `You've downloaded /home/<username>/.cookiecutters/cookiecutter-invenio-rdm before. Is it okay to delete and re-download it? [yes]: `. Type `yes` and press enter in that case. This will download the latest cookiecutter template.
 
-Finally, observe the generated files. A full description of each of them can be found in the [RFC](https://github.com/inveniosoftware/rfcs/pull/4)
+Finally, observe the generated files. A full description of each of them can be found in the [invenio-cli RFC](https://github.com/inveniosoftware/rfcs/pull/4)
 ``` console
 $ ls -la demo-rdm/
 .
