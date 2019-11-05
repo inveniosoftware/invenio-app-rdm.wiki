@@ -5,7 +5,7 @@
 
 **What will I be doing?**
 
-You will follow a ser of simple commands (**only four!**) that will allow you to deploy an Invenio RDM instance with a development environment. Yes the guide has more than four commands, but those are for completeness or customization, with four you have an up and running instance.
+You will follow a set of simple commands (**only four!**) that will allow you to deploy an Invenio RDM instance with a development environment. Yes the guide has more than four commands, but those are for completeness or customization, with four you have an up and running instance.
 
 **What shall be the outcome?**
 
@@ -13,7 +13,7 @@ You should have an instance with ten records in which you can index more records
 
 **What should I be testing?**
 
-You should test the deployment process of a development environment, the commands work and produce the expected output. Note that there are some small known issues, these are noted at the end of each section. Finally, say that the datamodel is just a preliminar one, the discussion on it will start now so there is no need to comment on it.
+You should test the deployment process of a development environment, the commands work and produce the expected output. Note that there are some small known issues, these are noted at the end of each section. Finally, know that the datamodel is just a preliminary one; the discussion on it will start this month so there is no need to comment on it.
 
 ## Install the CLI
 
