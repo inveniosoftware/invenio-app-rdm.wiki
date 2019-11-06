@@ -23,7 +23,7 @@ You can install and manage your Invenio RDM instance by using the new `Invenio C
 $ pip install invenio-cli
 ```
 
-*Note: The CLI is still in alpha release. The lower working version is currently **v1.0.0a3**. If you are using `pipenv`, it means running: `pipenv install --pre invenio-cli`.*
+*Note: The CLI is still in alpha release. The lower working version is currently **v1.0.0a4**. If you are using `pipenv`, it means running: `pipenv install --pre invenio-cli`.*
 
 For completeness, you can find below the list of commands and options provided by the CLI. However, this document will guide you through all the steps needed to run your instance, and even perform a simple customization.
 
@@ -231,7 +231,7 @@ sysctl -w vm.max_map_count=262144
 
 ### Setup the DB, ES and others
 
-Since we are running the Flask application in the foreground (but the service containers in the background). We need to open another terminal. Now we need to initialize the database, the indices and so on. For this, we can use the `setup` command. Note that this command is only needed once. Afterwards, you can stop (not destroy) your instance and start again, and your data will still be there.
+Since we are running the Flask application in the foreground (but the service containers in the background). We need to open another terminal and activate the previous virtual environment. Now we need to initialize the database, the indices and so on. For this, we can use the `setup` command. Note that this command is only needed once. Afterwards, you can stop (not destroy) your instance and start again, and your data will still be there.
 
 ``` console
 $ invenio-cli setup --dev
@@ -254,40 +254,19 @@ Role "admin" created successfully.
 
 **WARNING**: `invenio-cli setup` is a destructive operation. It will destroy and create a new database if we re-run!
 
-We need to do one final manual configuration step before we can use the repository correctly in development mode. We hope to automate that step in future releases. We need to configure our development instance to use our container database:
-
-Copy the line from `docker-services.yml`:
-
-```yaml
-      - "INVENIO_SQLALCHEMY_DATABASE_URI=postgresql+psycopg2://demo-rdm:demo-rdm@db/demo-rdm"
-```
-
-into `invenio.cfg` as below:
-
-```python
-# invenio.cfg
-SQLALCHEMY_DATABASE_URI="postgresql+psycopg2://demo-rdm:demo-rdm@localhost/demo-rdm"
-```
-
-Then create a link to this file in your `<path to virtualenv>/var/instance/` folder. Typically `<path to virtualenv>` should be the `.venv` folder in `demo-rdm` (or whatever your project name):
-
-```console
-ln -s <path to>/demo-rdm/invenio.cfg <path to virtualenv>/var/instance/invenio.cfg
-```
 **Known issue**: We will make this experience better.
 
 ### Have fun!
 
-Now is your turn to act. You can interact with the repository via the RESTful API. First we will create some demo records:
+Now is your turn to act. Firstly we will create some demo records, for this step we need to be in another terminal (in the same virtual environment) as before:
 
 ``` console
-$ cd demo-rdm  # or the name of your generated project folder
 $ pipenv run invenio rdm-records demo
 Creating demo records...
 Created records!
 ```
 
-Then we will use the API to get them:
+Then we will use the API to get them, interacting with the repository via the RESTful API:
 
 ``` console
 $ curl -k -XGET https://localhost:5000/api/records/ | python3 -m json.tool
@@ -378,15 +357,17 @@ If you deployed the *semi*-production environment, the url should not contain th
 
 ## Customization
 
-For this release (alpha1) you can perform a simple customization: changing the logo. In order to do so, you only need to perform two steps:
+For this release you can perform a simple customization: changing the logo. In order to do so, you only need to perform three steps (Okay, four but choosing which logo you want should not count):
 
-1. Copy your desired logo to `static/images/logo.svg`. Take into account that for now the name has to be `logo.svg`. This will be configurable in future releases.
+1. Stop the current application. To do so just pres `CTRL+C` in the terminal where the application is running.
+
+2. Copy your desired logo to `static/images/logo.svg`. Take into account that for now the name has to be `logo.svg`. This will be configurable in future releases.
 
 ```console
 $ cp new_log.svg demo-rdm/static/images/logo.svg
 ```
 
-2. Rebuild the instance assets (Note that you can avoid locking dependencies now, since it was done before):
+3. Rebuild the instance assets (Note that you can avoid locking dependencies now, since it was done before):
 
 ```console
 $ invenio-cli build --dev --pre --skip-lock
@@ -394,13 +375,15 @@ $ invenio-cli build --dev --pre --skip-lock
 
 If you run the *semi*-production instance, you might want to also avoid rebuilding the base image since it is not required. For that use the `--skip-base` flag. In case you just want to rebuild the base image, you can use ``--skip-app``.
 
-3. Relaunch your instance:
+4. Relaunch your instance:
 
 ```console
 $ invenio-cli run --dev --bg
 ```
 
 And voila! The logo has been changed!
+
+**WARNING**: If you do not see it changing, check in an incognito window, the browser might have cached the logo.
 
 **Known issues**
 
