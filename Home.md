@@ -318,6 +318,60 @@ $ curl -k -XGET https://localhost:5000/api/records/ | jq .
 ...
 ```
 
+You can also manually index a record:
+
+``` console
+$ curl -k -XPOST -H "Content-Type: application/json" https://localhost:5000/api/records/ -d '
+{
+    "access": {
+        "metadata_restricted": "false",
+        "files_restricted": "false"
+    },
+    "access_right": "open",
+    "contributors": [{"name": "Jon Doe"}],
+    "description": "Manual description, is not long",
+    "owners": [1],
+    "publication_date": "05/11/2019",
+    "title": "Manually indexed dataset"
+}'
+```
+
+And then search it:
+
+``` console
+$ curl -k -XGET https://localhost:5000/api/records/?q=manual | python3 -m json.tool
+% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   670  100   670    0     0   3964      0 --:--:-- --:--:-- --:--:--  3988
+{
+    "aggregations": {
+        [...]
+    },
+    "hits": {
+        "hits": [
+            {
+                "created": "2019-11-06T13:05:48.479895+00:00",
+                "id": "11",
+                "links": {
+                    "self": "https://localhost:5000/api/records/11"
+                },
+                "metadata": {
+                    [...]
+                    "title": "Manually indexed dataset"
+                },
+                "revision": 0,
+                "updated": "2019-11-06T13:05:48.479900+00:00"
+            }
+        ],
+        "total": 1
+    },
+    "links": {
+        "self": "https://localhost:5000/api/records/?sort=bestmatch&q=manual&size=10&page=1"
+    }
+}
+
+```
+
 Alternatively, you can use the web UI. However, that is not yet supported and it might break. To use it, navigate to [*https://localhost:5000/*](https://localhost:5000). Note that you might need to accept the SSL exception since it's using a test certificate.
 
 If you deployed the *semi*-production environment, the url should not contain the port ([*https://localhost/*](https://localhost)).
