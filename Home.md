@@ -254,8 +254,6 @@ Role "admin" created successfully.
 
 **WARNING**: `invenio-cli setup` is a destructive operation. It will destroy and create a new database if we re-run!
 
-**Known issue**: We will make this experience better.
-
 ### Have fun!
 
 Now is your turn to act. Firstly we will create some demo records, for this step we need to be in another terminal (in the same virtual environment) as before:
