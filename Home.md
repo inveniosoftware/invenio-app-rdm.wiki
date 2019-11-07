@@ -146,7 +146,7 @@ No matter which environment you are building, at first you will want to lock the
 lock file with the current version of the dependencies, allowing you to control them using some version control technology.
 
 To build the images needed for a development environment, the `--dev` flag is used. This will build the images specified in the `demo-rmd/docker-compose.yml`. 
-In addition, we need to add ``--pre`` in order to allow pipenv to install alpha releases, since many Invenio RDM packages are now in this phase. If you are running the ``--prod`` build, be patient, the docker images might take some time to build. In future versions we will improve the experience of this step.
+In addition, we need to add ``--pre`` in order to allow pipenv to install alpha releases, since many InvenioRDM packages are now in this phase. If you are running the ``--prod`` build, be patient, the docker images might take some time to build. In future versions we will improve the experience of this step.
 
 **Note**: The following output has been shortened to improve readability.
 
