@@ -5,7 +5,7 @@
 
 **What will I be doing?**
 
-You will follow a set of simple commands (**only four!**) that will allow you to deploy an Invenio RDM instance with a development environment. Yes the guide has more than four commands, but those are for completeness or customization, with four you have an up and running instance.
+You will follow a set of simple commands (**only four!**) that will allow you to deploy an InvenioRDM instance with a development environment. Yes the guide has more than four commands, but those are for completeness or customization, with four you have an up and running instance.
 
 **What shall be the outcome?**
 
@@ -17,7 +17,7 @@ You should test the deployment process of a development environment, the command
 
 ## Install the CLI
 
-You can install and manage your Invenio RDM instance by using the new `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
+You can install and manage your InvenioRDM instance by using the new `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
 
 ``` console
 $ pip install invenio-cli
@@ -49,7 +49,7 @@ Commands:
 
 ## Bootstrap your instance
 
-For now, the only available flavour is RDM (Research Data Management). In the future, there will be others, for example, ILS (Integrated Library System).
+For now, the only available flavour is RDM (Research Data Management). In the future, there will be others, for example ILS (Integrated Library System).
 
 ### Initialize your file system
 
