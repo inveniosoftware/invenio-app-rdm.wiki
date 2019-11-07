@@ -148,7 +148,7 @@ lock file with the current version of the dependencies, allowing you to control 
 To build the images needed for a development environment, the `--dev` flag is used. This will build the images specified in the `demo-rmd/docker-compose.yml`. 
 In addition, we need to add ``--pre`` in order to allow pipenv to install alpha releases, since many InvenioRDM packages are now in this phase. If you are running the ``--prod`` build, be patient, the docker images might take some time to build. In future versions we will improve the experience of this step.
 
-**Note**: Because we are building a development environment, some dependencies are are assumed to be installed on your computer. Namely: a C compiler (via devtools typically), python development headers (python-dev or python-devel depending on your OS for instance) and nodejs (tested with v10.16.3+) + npm (tested with 6.9.0+). The following output has been shortened to improve readability.
+**Note**: Because we are building a development environment, some dependencies are assumed to be installed on your computer. Namely: a C compiler (via devtools typically), python development headers (python-dev or python-devel depending on your OS for instance) and nodejs (tested with v10.16.3+) + npm (tested with 6.9.0+). The following output has been shortened to improve readability.
 
 ``` console
 $ invenio-cli build --dev --pre --lock
