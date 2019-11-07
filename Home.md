@@ -231,7 +231,7 @@ sysctl -w vm.max_map_count=262144
 
 ### Setup the DB, ES and others
 
-Since we are running the Flask application in the foreground (but the service containers in the background). We need to open another terminal and activate the previous virtual environment. Now we need to initialize the database, the indices and so on. For this, we can use the `setup` command. Note that this command is only needed once. Afterwards, you can stop (not destroy) your instance and start again, and your data will still be there.
+Since we are running the Flask application in the foreground (but the service containers in the background), we need to open another terminal to run the next set of commands. In your new terminal? Good. We just need to initialize the database, the indices and so on. For this, we can use the `setup` command. Note that this command is only needed once. Afterwards, you can stop (not destroy) your instance and start again, and your data will still be there.
 
 ``` console
 $ invenio-cli setup --dev
