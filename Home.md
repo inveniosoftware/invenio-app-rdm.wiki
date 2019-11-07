@@ -117,8 +117,8 @@ $ ls -la demo-rdm/
 .
 ..
 docker/
-docker-compose.yml
 docker-compose.full.yml
+docker-compose.yml
 Dockerfile
 Dockerfile.base
 docker-services.yml
