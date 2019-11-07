@@ -359,11 +359,11 @@ If you deployed the *semi*-production environment, the url should not contain th
 
 ## Customization
 
-For this release you can perform a simple customization: changing the logo. In order to do so, you only need to perform three steps (Okay, four but choosing which logo you want should not count):
+For this release you can perform a simple customization: changing the logo. In order to do so, you only need to perform three steps (Okay, four... but choosing which logo you want should not count!):
 
-1. Stop the current application. To do so just pres `CTRL+C` in the terminal where the application is running.
+1. Stop the current application. To do so, just press `CTRL+C` in the terminal where the application is running.
 
-2. Copy your desired logo to `static/images/logo.svg`. Take into account that for now the name has to be `logo.svg`. This will be configurable in future releases.
+2. Copy your desired logo to `static/images/logo.svg`. Take into account that for now the name has to be `logo.svg` (even if it's not an svg). This will be configurable in future releases.
 
 ```console
 $ cp new_log.svg demo-rdm/static/images/logo.svg
@@ -409,8 +409,9 @@ Stopping demordm_es_1    ... done
 ```
 
 Destroy the containers:
+
 ``` console
-invenio-cli destroy --dev
+$ invenio-cli destroy --dev
 Destroying RDM application...
 Removing demordm_db_1    ... done
 Removing demordm_mq_1    ... done
