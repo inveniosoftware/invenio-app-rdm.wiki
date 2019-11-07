@@ -256,9 +256,10 @@ Role "admin" created successfully.
 
 ### Have fun!
 
-Now is your turn to act. Firstly we will create some demo records, for this step we need to be in another terminal (in the same virtual environment) as before:
+Now is your turn to act. Firstly we will create some demo records. For this step we need to be in the project directory and use the virtualenv that our command above created. Our project folder is `demo-rdm`, but yours may be different:
 
 ``` console
+$ cd demo-rdm
 $ pipenv run invenio rdm-records demo
 Creating demo records...
 Created records!
@@ -288,6 +289,9 @@ $ curl -k -XGET https://localhost:5000/api/records/ | python3 -m json.tool
   }
 }
 ```
+
+**Note**: Output shortened for readability.
+
 You can use [jq](https://github.com/stedolan/jq) for color highlighting:
 
 ```console
