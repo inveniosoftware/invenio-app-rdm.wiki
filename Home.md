@@ -361,9 +361,9 @@ If you deployed the *semi*-production environment, the url should not contain th
 
 ### Configuration
 
-You can configure your InvenioRDM instance by overriding in the `invenio.cfg` file the `config.py` variables provided by [Invenio modules](https://invenio.readthedocs.io/en/latest/general/bundles.html) and their dependencies --don't forget to rebuild when deploying in production mode! We will use configuring permissions as an example of how to configure your application. 
+You can configure your InvenioRDM instance to best suit your needs. In the `invenio.cfg` file, override the `config.py` variables provided by [Invenio modules](https://invenio.readthedocs.io/en/latest/general/bundles.html) and their dependencies --don't forget to rebuild when deploying in production mode! We will use configuring permissions as an example of how to configure your application. 
 
-For the purpose of this example, we will only allow super users to create records. To do so, we will define our own permission policy.
+For the purpose of this example, we will only allow super users to create records through the REST API. To do so, we will define our own permission policy.
 
 In `invenio.cfg`, add the following lines:
 
