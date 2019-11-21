@@ -1,9 +1,9 @@
 [Install the CLI](https://github.com/inveniosoftware/invenio-app-rdm/wiki#install-the-cli)
 
-[Bootstrap your instance]()
+[Bootstrap your instance](https://github.com/inveniosoftware/invenio-app-rdm/wiki#bootstrap-your-instance)
 
-[Deploy your instance]()
+[Deploy your instance](https://github.com/inveniosoftware/invenio-app-rdm/wiki#deploy-your-instance)
 
-[Customization]()
+[Customization](https://github.com/inveniosoftware/invenio-app-rdm/wiki#customization)
 
-[Destroy your instance]()
+[Destroy your instance](https://github.com/inveniosoftware/invenio-app-rdm/wiki#destroy-the-instance)
