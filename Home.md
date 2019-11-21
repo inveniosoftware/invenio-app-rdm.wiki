@@ -361,7 +361,7 @@ If you deployed the *semi*-production environment, the url should not contain th
 
 ### Configuration
 
-You can configure your InvenioRDM instance by overriding `config.py` variables provided by [Invenio modules](https://invenio.readthedocs.io/en/latest/general/bundles.html) and their dependencies in the `invenio.cfg` file --don't forget to rebuild when deploying in production mode! For this release, we will use configuring your permissions as an example of how to configure your application. 
+You can configure your InvenioRDM instance by overriding in the `invenio.cfg` file the `config.py` variables provided by [Invenio modules](https://invenio.readthedocs.io/en/latest/general/bundles.html) and their dependencies --don't forget to rebuild when deploying in production mode! We will use configuring permissions as an example of how to configure your application. 
 
 For the purpose of this example, we will only allow super users to create records. To do so, we will define our own permission policy.
 
@@ -383,12 +383,15 @@ class MyRecordPermissionPolicy(RDMRecordPermissionPolicy):
 RECORDS_PERMISSIONS_RECORD_POLICY = MyRecordPermissionPolicy
 ```
 
-When we set `RECORDS_PERMISSIONS_RECORD_POLICY = MyRecordPermissionPolicy`, we are overriding `RECORDS_PERMISSIONS_RECORD_POLICY` from  
- 
+When we set `RECORDS_PERMISSIONS_RECORD_POLICY = MyRecordPermissionPolicy`, we are overriding `RECORDS_PERMISSIONS_RECORD_POLICY` provided by [invenio-records-permissions](https://github.com/inveniosoftware/invenio-app-rdm). You will note that `invenio.cfg` is really just a Python module. How convenient!
+
+That's it. If we try to create a record through the API, your instance will check if you are a super user before allowing you. The same approach to configuration holds for any other setting you would like to override. 
+
 As we just saw, overriding configured values is an easy and common way of customizing your instance to your needs. Sometimes, however, you need to provide custom files too: logos, templates... We show how to perform these custom changes next.  
  
 ### Customization
-For this release you can change the logo. In order to do so, you only need to perform three steps (Okay, four... but choosing which logo you want should not count!):
+
+For this release you can perform a simple customization involving additional files: changing the logo. In order to do so, you only need to perform three steps (Okay, four... but choosing which logo you want should not count!):
 
 1. Stop the current application. To do so, just press `CTRL+C` in the terminal where the application is running.
 
