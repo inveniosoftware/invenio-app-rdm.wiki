@@ -4,6 +4,6 @@
 
 [Deploy your instance](https://github.com/inveniosoftware/invenio-app-rdm/wiki#deploy-your-instance)
 
-[Customization](https://github.com/inveniosoftware/invenio-app-rdm/wiki#customization)
+[Configuration & Customization](https://github.com/inveniosoftware/invenio-app-rdm/wiki#customization)
 
 [Destroy your instance](https://github.com/inveniosoftware/invenio-app-rdm/wiki#destroy-the-instance)
