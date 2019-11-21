@@ -385,6 +385,8 @@ RECORDS_PERMISSIONS_RECORD_POLICY = MyRecordPermissionPolicy
 
 When we set `RECORDS_PERMISSIONS_RECORD_POLICY = MyRecordPermissionPolicy`, we are overriding `RECORDS_PERMISSIONS_RECORD_POLICY` provided by [invenio-records-permissions](https://github.com/inveniosoftware/invenio-app-rdm). You will note that `invenio.cfg` is really just a Python module. How convenient!
 
+**Pro tip** : You can type `can_create = []` to achieve the same effect; any empty permission list only allows super users.
+
 That's it. If we try to create a record through the API, your instance will check if you are a super user before allowing you. The same approach to configuration holds for any other setting you would like to override. 
 
 As we just saw, overriding configured values is an easy and common way of customizing your instance to your needs. Sometimes, however, you need to provide custom files too: logos, templates... We show how to perform these custom changes next.  
