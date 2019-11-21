@@ -357,9 +357,38 @@ Alternatively, you can use the web UI. However, that is not yet supported and it
 
 If you deployed the *semi*-production environment, the url should not contain the port ([*https://localhost/*](https://localhost)).
 
-## Customization
+## Configuration & Customization
 
-For this release you can perform a simple customization: changing the logo. In order to do so, you only need to perform three steps (Okay, four... but choosing which logo you want should not count!):
+### Configuration
+
+You can configure your InvenioRDM instance by overriding `config.py` variables provided by [Invenio modules](https://invenio.readthedocs.io/en/latest/general/bundles.html) and their dependencies in the `invenio.cfg` file --don't forget to rebuild when deploying in production mode! For this release, we will use configuring your permissions as an example of how to configure your application. 
+
+For the purpose of this example, we will only allow super users to create records. To do so, we will define our own permission policy.
+
+In `invenio.cfg`, add the following lines:
+
+```python  
+# imports at the top...
+from invenio_rdm_records.permissions import RDMRecordPermissionPolicy
+from invenio_records_permissions.generators import SuperUser
+
+# automatically set configuration variables
+ACCOUNTS_SESSION_REDIS_URL=...
+# ...
+
+# Our custom Permission Policy
+class MyRecordPermissionPolicy(RDMRecordPermissionPolicy):
+    can_create = [SuperUser()]
+
+RECORDS_PERMISSIONS_RECORD_POLICY = MyRecordPermissionPolicy
+```
+
+When we set `RECORDS_PERMISSIONS_RECORD_POLICY = MyRecordPermissionPolicy`, we are overriding `RECORDS_PERMISSIONS_RECORD_POLICY` from  
+ 
+As we just saw, overriding configured values is an easy and common way of customizing your instance to your needs. Sometimes, however, you need to provide custom files too: logos, templates... We show how to perform these custom changes next.  
+ 
+### Customization
+For this release you can change the logo. In order to do so, you only need to perform three steps (Okay, four... but choosing which logo you want should not count!):
 
 1. Stop the current application. To do so, just press `CTRL+C` in the terminal where the application is running.
 
