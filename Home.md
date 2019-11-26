@@ -13,7 +13,7 @@ You should have an instance with ten records that you can query through the API.
 
 **What should I be testing?**
 
-You should test the deployment process of a development environment, the commands work and produce the expected output. Note that there are some small known issues, these are noted at the end of each section. Finally, know that the datamodel is just a preliminary one; the discussion on it will start this month so there is no need to comment on it.
+You should test the deployment process of a development environment, the commands work and produce the expected output. Note that there are some small known issues, these are noted at the end of each section. Finally, know that the datamodel is just a preliminary one; there will be some time to discuss it in January at the collaborators meeting: make sure to sign up so you can give your input!
 
 ## Install the CLI
 
@@ -23,7 +23,7 @@ You can install and manage your InvenioRDM instance by using the new `Invenio CL
 $ pip install invenio-cli
 ```
 
-*Note: The CLI is still in alpha release. The lower working version is currently **v1.0.0a4**. If you are using `pipenv`, it means running: `pipenv install --pre invenio-cli`.*
+*Note: The CLI is still in alpha release. The recommended version is currently **v1.0.0a5** (upcoming). If you are using `pipenv`, it means running: `pipenv install --pre invenio-cli`.*
 
 For completeness, you can find below the list of commands and options provided by the CLI. However, this document will guide you through all the steps needed to run your instance, and even perform a simple customization.
 
