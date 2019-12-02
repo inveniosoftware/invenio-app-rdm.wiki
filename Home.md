@@ -23,7 +23,7 @@ You can install and manage your InvenioRDM instance by using the `Invenio CLI`. 
 $ pip install invenio-cli
 ```
 
-*Note: The CLI is still in alpha release. The recommended version is currently **v1.0.0a5**. If you are using `pipenv`, it means running: `pipenv install --pre invenio-cli`.*
+*Note: The CLI is still in alpha release. The recommended version is currently **v1.0.0a6**. If you are using `pipenv`, it means running: `pipenv install --pre invenio-cli`.*
 
 
 ## Bootstrap your instance
