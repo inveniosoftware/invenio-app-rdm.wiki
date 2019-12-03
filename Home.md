@@ -235,7 +235,7 @@ sysctl -w vm.max_map_count=262144
 
 Are we done? Yes, let the fun begin... 
 
-Let's see what is in the instance using the API:
+Let's see what is in the instance by querying the API. Using another terminal:
 
 ``` console
 $ curl -k -XGET https://localhost/api/records/ | python3 -m json.tool
