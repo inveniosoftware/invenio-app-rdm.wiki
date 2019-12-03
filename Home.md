@@ -190,7 +190,7 @@ Stopping containers...
 
 ### Populate DB
 
-Let's add some content so you can interact a bit with the instance. For this you will generate 10 demo records, using the `demo` command: 
+Let's add some content so you can interact a bit with the instance. For this you will generate 10 random demo records, using the `demo` command: 
 
 ``` console
 $ invenio-cli demo --prod
@@ -285,16 +285,16 @@ $ curl -k -XGET https://localhost/api/records/ | python3 -m json.tool
 }
 ```
 
-**Note**: Output shortened for readability.
+**Note**: Output shortened for readability. Your records will be different because they are generated randomly.
 
-You can use [jq](https://github.com/stedolan/jq) for color highlighting:
+**Pro Tip**: You can use [jq](https://github.com/stedolan/jq) for color highlighting:
 
 ```console
 $ curl -k -XGET https://localhost/api/records/ | jq .
 ...
 ```
 
-You can also manually index a record:
+You can create a new record using the API:
 
 ``` console
 $ curl -k -XPOST -H "Content-Type: application/json" https://localhost/api/records/ -d '
@@ -312,7 +312,7 @@ $ curl -k -XPOST -H "Content-Type: application/json" https://localhost/api/recor
 }'
 ```
 
-And then search it:
+And then search for it:
 
 ``` console
 $ curl -k -XGET https://localhost/api/records/?q=manual | python3 -m json.tool
