@@ -364,17 +364,16 @@ Open the `invenio.cfg` file with your favorite editor. We will use `vim` to avoi
 $ vim invenio.cfg
 ```
 
-Let's change the values:
+Let's add the following to the file:
 
 ```python  
 # imports at the top...
 from invenio_rdm_records.permissions import RDMRecordPermissionPolicy
 from invenio_records_permissions.generators import SuperUser
 
-# automatically set configuration variables
-ACCOUNTS_SESSION_REDIS_URL=...
 # ...
 
+# At the end
 # Our custom Permission Policy
 class MyRecordPermissionPolicy(RDMRecordPermissionPolicy):
     can_create = [SuperUser()]
@@ -386,9 +385,9 @@ When we set `RECORDS_PERMISSIONS_RECORD_POLICY = MyRecordPermissionPolicy`, we a
 
 **Pro tip** : You can type `can_create = []` to achieve the same effect; any empty permission list only allows super users.
 
-That's it. If we try to create a record through the API, your instance will check if you are a super user before allowing you. The same approach to configuration holds for any other setting you would like to override. 
+That's it configuration-wise. If we try to create a record through the API, your instance will check if you are a super user before allowing you. The same approach to configuration holds for any other setting you would like to override. Now we must stop the current instance, rebuild the application image and re-start it to see our changes take effect.
 
-Now we must stop the current instance and rebuild the application image. You can run the same `build` command. If you are in a hurry, you can skip locking dependencies and building the base image.
+You can run the same `build` command. If you are in a hurry, you can skip locking dependencies and building the base image.
 
 ``` console
 $ invenio-cli server --prod --stop
@@ -453,7 +452,7 @@ As we just saw, overriding configured values is an easy and common way of custom
 We are going to change the logo, take an *svg* file and update your **local** static files (You can use the [invenio color logo](https://github.com/inveniosoftware/invenio-theme/blob/master/invenio_theme/static/images/invenio-color.svg)):
 
 ``` console
-$ cp ./new/color/logo.svg static/images/logo.svg
+$ cp ./path/to/new/color/logo.svg static/images/logo.svg
 ```
 
 Then, use the update command:
