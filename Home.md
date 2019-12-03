@@ -88,7 +88,7 @@ Creating logs directory...
 Finally, observe the generated files. A full description of each of them can be found in the [invenio-cli RFC](https://github.com/inveniosoftware/rfcs/pull/4)
 
 ``` console
-$ ls -la <your project_shortname>
+$ ls -la november-release
 total 56
 drwxr-xr-x 5 youruser youruser 4096 Nov 29 10:41 .
 drwxr-xr-x 3 youruser youruser 4096 Nov 29 10:41 ..
@@ -108,12 +108,12 @@ drwxr-xr-x 3 youruser youruser 4096 Nov 29 10:41 static
 
 **What's new?**:
 - The `scripts` folder is gone! Everything is managed with Python code!
-- A new folder appeared: `logs`!. In there you can find the `invenio-cli.log` file with the output of the commands. In the log location will be configurable!
-- The `.invenio` file has been moved to the project directory. It contains the whole initialization configuration! 
+- A new folder appeared: `logs`! In there you can find the `invenio-cli.log` file with the output of the commands. In the future, the log location will be configurable.
+- The `.invenio` file has been moved to the project directory. It contains the custom `invenio-cli` configuration for your project! 
 
 **Known issues**:
 
-- Some OpenSSL versions create an error when obtaining random numbers, we are investigating a possible solution.
+- Some OpenSSL versions display an error message when obtaining random numbers, but this has no incidence (as far as we can tell) on functionality. We are investigating a possible solution to raise less eyebrows for appearance sake.
 
 ## Deploy your instance
 
@@ -133,7 +133,7 @@ $ cd november-release
 ERROR:root:No flavour specified.
 ```
 
-It is not intuitive, we will change it. It is not the lack of flavour! It just means that the folder does not contain the `.invenio` config file because the current directory is wrong: *cd into it :-)*.
+The error message is not intuitive: it is not because no flavour was specified that there is an error! We will change it.  It just means that the folder does not contain the `.invenio` config file because the current directory is wrong: *cd into it :-)*.
 
 ### Build the docker images
 
