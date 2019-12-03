@@ -137,9 +137,6 @@ The error message is not intuitive: it is not because no flavour was specified t
 
 ### Build the docker images
 
-No matter which environment you are building, at first you will want to lock the dependencies. For that the `--lock` flag is passed. This will create a 
-lock file with the current version of the dependencies, allowing you to control them using some version control technology.
-
 This time we will build using the `--prod` flag. This will build the images specified in the `november-release/docker-compose.full.yml`. 
 In addition, we need to add ``--pre`` in order to allow pipenv to install alpha releases, since many InvenioRDM packages are now in this phase. Be patient, the docker images might take some time to build.
 
