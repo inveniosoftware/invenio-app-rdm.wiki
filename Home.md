@@ -88,7 +88,7 @@ Creating logs directory...
 Finally, observe the generated files. A full description of each of them can be found in the [invenio-cli RFC](https://github.com/inveniosoftware/rfcs/pull/4)
 
 ``` console
-$ ls -la
+$ ls -la <your project_shortname>
 total 56
 drwxr-xr-x 5 youruser youruser 4096 Nov 29 10:41 .
 drwxr-xr-x 3 youruser youruser 4096 Nov 29 10:41 ..
