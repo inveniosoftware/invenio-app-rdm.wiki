@@ -17,13 +17,15 @@ You should test the deployment process, meaning that the commands work and produ
 
 ## Install the CLI
 
-You can install and manage your InvenioRDM instance by using the `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you can install it using `pip`:
+You can install and manage your InvenioRDM instance by using the `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you should install it using `pipenv`:
 
 ``` console
-$ pip install invenio-cli
+$ pipenv install --pre invenio-cli
 ```
 
-*Note: The CLI is still in alpha release. The recommended version is currently **v1.0.0a6**. If you are using `pipenv`, it means running: `pipenv install --pre invenio-cli`.*
+*Note: The CLI is still in alpha release. The recommended version is currently **v1.0.0a6**.* 
+
+**Known Issue**: If you are installing `invenio-cli` globally (e.g., pipx), some of the commands below in `--dev` mode will not be found because they are not in the same virtualenv. We are investigating how to best remedy this.
 
 
 ## Bootstrap your instance
