@@ -384,7 +384,7 @@ For demonstration purposes, we will attach this scientific photo:
 By <a href="https://unsplash.com/@matyssik" target="_blank" rel="noopener noreferrer">Ian Matyssik</a>
 
 
-Save it as snow_doge.jpg in your current directory.
+Save it as `snow_doge.jpg` in your current directory. Then upload it to the record:
 
 **WARNING** Change `pv1dx-rwa61` in the URLs below for the recid of your record.
 
