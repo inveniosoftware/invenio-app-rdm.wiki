@@ -329,7 +329,7 @@ $ curl -k -XPOST -H "Content-Type: application/json" https://localhost/api/recor
     "owners": [1],
     "publication_date": "05/11/2019",
     "resource_type": {
-        "type": "Image",
+        "type": "image",
         "subtype": "photo"
     },
     "title": "Manually indexed record"
