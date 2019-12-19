@@ -88,24 +88,23 @@ Creating logs directory...
 
 Finally, observe the generated files. A full description of each of them can be found in the [invenio-cli RFC](https://github.com/inveniosoftware/rfcs/pull/4)
 
-TODO: REPLACE OUTPUT
 ``` console
 $ ls -la december-release
 total 56
-drwxr-xr-x 5 youruser youruser 4096 Nov 29 10:41 .
-drwxr-xr-x 3 youruser youruser 4096 Nov 29 10:41 ..
-drwxr-xr-x 4 youruser youruser 4096 Nov 29 10:41 docker
--rw-r--r-- 1 youruser youruser 2932 Nov 29 10:41 docker-compose.full.yml
--rw-r--r-- 1 youruser youruser  943 Nov 29 10:41 docker-compose.yml
--rw-r--r-- 1 youruser youruser 1108 Nov 29 10:41 Dockerfile
--rw-r--r-- 1 youruser youruser  703 Nov 29 10:41 Dockerfile.base
--rw-r--r-- 1 youruser youruser 2665 Nov 29 10:41 docker-services.yml
--rw-r--r-- 1 youruser youruser 2020 Nov 29 10:41 .invenio
--rw-r--r-- 1 youruser youruser 1504 Nov 29 10:41 invenio.cfg
-drwxr-xr-x 2 youruser youruser 4096 Nov 29 10:41 logs
--rw-r--r-- 1 youruser youruser  355 Nov 29 10:41 Pipfile
--rw-r--r-- 1 youruser youruser  756 Nov 29 10:41 README.rst
-drwxr-xr-x 3 youruser youruser 4096 Nov 29 10:41 static
+drwxr-xr-x 5 youruser youruser 4096 Dec 19 13:45 ./
+drwxr-xr-x 5 youruser youruser 4096 Dec 19 13:45 ../
+drwxr-xr-x 4 youruser youruser 4096 Dec 19 13:45 docker/
+-rw-r--r-- 1 youruser youruser 2932 Dec 19 13:45 docker-compose.full.yml
+-rw-r--r-- 1 youruser youruser  943 Dec 19 13:45 docker-compose.yml
+-rw-r--r-- 1 youruser youruser 1152 Dec 19 13:45 Dockerfile
+-rw-r--r-- 1 youruser youruser  703 Dec 19 13:45 Dockerfile.base
+-rw-r--r-- 1 youruser youruser 2665 Dec 19 13:45 docker-services.yml
+-rw-r--r-- 1 youruser youruser 2018 Dec 19 13:45 .invenio
+-rw-r--r-- 1 youruser youruser 1504 Dec 19 13:45 invenio.cfg
+drwxr-xr-x 2 youruser youruser 4096 Dec 19 13:45 logs/
+-rw-r--r-- 1 youruser youruser  431 Dec 19 13:45 Pipfile
+-rw-r--r-- 1 youruser youruser  756 Dec 19 13:45 README.rst
+drwxr-xr-x 3 youruser youruser 4096 Dec 19 13:45 static/
 ```
 
 **Notes and Known Issues**
