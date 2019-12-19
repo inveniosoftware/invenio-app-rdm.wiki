@@ -381,6 +381,9 @@ For demonstration purposes, we will attach this scientific photo:
 
 ![Very scientific picture of a shiba in the snow](https://images.unsplash.com/photo-1548116137-c9ac24e446c9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80)
 
+By <a href="https://unsplash.com/@matyssik" target="_blank" rel="noopener noreferrer">Ian Matyssik</a>
+
+
 Save it as snow_doge.jpg in your current directory.
 
 **WARNING** Change `pv1dx-rwa61` in the URLs below for the recid of your record.
