@@ -358,7 +358,7 @@ $ curl -k -XGET https://localhost/api/records/?q=manual | python3 -m json.tool
 
 Alternatively, you can use the web UI.
 
-Navigate to [*https://localhost/search*]. Note that you might need to accept the SSL exception since it's using a test certificate.
+Navigate to https://localhost/search . Note that you might need to accept the SSL exception since it's using a test certificate.
 And visit the record page for the newly created record. You will see it has not files associated with it. Let's change that.
 
 ### ** NEW ** Upload a file to a record
@@ -367,7 +367,7 @@ For demonstration purposes, we will attach this scientific photo:
 
 ![Very scientific picture of a shiba in the snow](https://images.unsplash.com/photo-1548116137-c9ac24e446c9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80)
 
-Save is as snow_doge.jpg in your current directory.
+Save it as snow_doge.jpg in your current directory.
 
 **WARNING** Change `pv1dx-rwa61` in the URLs below for the recid of your record.
 
