@@ -1,4 +1,4 @@
-# InvenioRDM Installation Guide (preview) - November
+# InvenioRDM Installation Guide - December Release
 
 
 ## TL;DR
@@ -9,28 +9,26 @@ You will follow a set of simple commands that will allow you to deploy an Inveni
 
 **What shall be the outcome?**
 
-You should have an instance, running fully in docker containers, with ten records that you can query through the API. You should also be able to customize the logo and the permissions.
+You should have an instance, running fully in docker containers, with ten records that you can query through the API or the UI. You should be able to browse the instance on https://localhost, customize the logo and the permissions, attach files to records via the API and preview them on the browser.
 
 **What should I be testing?**
 
-You should test the deployment process, meaning that the commands work and produce the expected output. Note that there are some small known issues, these are noted at the end of each section. Finally, know that the datamodel is just a preliminary one; there will be some time to discuss it in January at the collaborators meeting: make sure to sign up so you can give your input!
+You should test the deployment process below, and experience the outcomes above. Note that there are some small known issues, these are noted at the end of each section. Finally, know that the datamodel is just a preliminary one; there will be some time to discuss it in January at the collaborators meeting. Make sure to sign up so you can give your input!
 
 ## Install the CLI
 
-You can install and manage your InvenioRDM instance by using the `Invenio CLI`. The package is available in [PyPI](https://pypi.org/project/invenio-cli/) and you should install it using `pipenv`:
+You can install and manage your InvenioRDM instance by using the Invenio CLI, aptly named `invenio-cli`. The package is available on [PyPI](https://pypi.org/project/invenio-cli/) and you should install it using `pipenv` (Follow the [instructions here](https://pipenv.readthedocs.io/en/latest/install/#installing-pipenv) to install `pipenv` for your platform):
 
 ``` console
 $ pipenv install --pre invenio-cli
 ```
 
-*Note: The CLI is still in alpha release. The recommended version is currently **v1.0.0a6**.* 
+*Note: The CLI is still in alpha release. This release's version is **v1.0.0a7**.*
 
-**Known Issue**: If you are installing `invenio-cli` globally (e.g., pipx), some of the commands below in `--dev` mode will not be found because they are not in the same virtualenv. We are investigating how to best remedy this.
+**Known Issue**: If you are installing `invenio-cli` globally (e.g., pipx), some of the commands below in `--local` mode will not be found because they are not in the same virtualenv. We are investigating how to best remedy this. However, for the purposes of this installation guide, we use the `--containers` mode which doesn't face this issue.
 
 
 ## Bootstrap your instance
-
-For now, the only available flavour is RDM (Research Data Management). In the future, there will be others, for example ILS (Integrated Library System).
 
 ### Initialize your file system
 
@@ -48,29 +46,32 @@ The CLI will require the following data:
 - One of the three available storage systems: postgresql (default), mysql or sqlite
 - The version of Elasticsearch: 7 (default) or 6
 
-And finally, it will generate a test private key.
+It will generate a test private key.
+
+Enable your virtualenv or use `pipenv run` then run the `init` command. You will want to run all the commands from here on out in this virtualenv:
 
 ``` console
-$ invenio-cli init --flavour=RDM
+$ pipenv shell
+(your-virtualenv)$ invenio-cli init --flavour=RDM
 Initializing RDM application...
 You've downloaded /home/youruser/.cookiecutters/cookiecutter-invenio-rdm before. Is it okay to delete and re-download it? [yes]:
-project_name [My Site]: November Release
-project_shortname [november-release]:
-project_site [november-release.com]:
-github_repo [november-release/november-release]:
-description [Invenio RDM November Release Instance]:
+project_name [My Site]: December Release
+project_shortname [december-release]:
+project_site [december-release.com]:
+github_repo [december-release/december-release]:
+description [Invenio RDM December Release Instance]:
 author_name [CERN]:
-author_email [info@november-release.com]:
+author_email [info@december-release.com]:
 year [2019]:
 Select database:
 1 - postgresql
 2 - mysql
 3 - sqlite
-Choose from 1, 2, 3 (1, 2, 3) [1]: 
+Choose from 1, 2, 3 (1, 2, 3) [1]:
 Select elasticsearch:
 1 - 7
 2 - 6
-Choose from 1, 2 (1, 2) [1]: 
+Choose from 1, 2 (1, 2) [1]:
 -------------------------------------------------------------------------------
 
 Generating SSL certificate and private key for testing....
@@ -85,12 +86,11 @@ writing new private key to 'docker/nginx/test.key'
 Creating logs directory...
 ```
 
-**Note**: You may be prompted with `You've downloaded /home/<username>/.cookiecutters/cookiecutter-invenio-rdm before. Is it okay to delete and re-download it? [yes]: `. Type `yes` and press enter in that case. This will download the latest cookiecutter template.
-
 Finally, observe the generated files. A full description of each of them can be found in the [invenio-cli RFC](https://github.com/inveniosoftware/rfcs/pull/4)
 
+TODO: REPLACE OUTPUT
 ``` console
-$ ls -la november-release
+$ ls -la december-release
 total 56
 drwxr-xr-x 5 youruser youruser 4096 Nov 29 10:41 .
 drwxr-xr-x 3 youruser youruser 4096 Nov 29 10:41 ..
@@ -108,24 +108,23 @@ drwxr-xr-x 2 youruser youruser 4096 Nov 29 10:41 logs
 drwxr-xr-x 3 youruser youruser 4096 Nov 29 10:41 static
 ```
 
-**What's new?**:
-- The `scripts` folder is gone! Everything is managed with Python code!
-- A new folder appeared: `logs`! In there you can find the `invenio-cli.log` file with the output of the commands. In the future, the log location will be configurable.
-- The `.invenio` file has been moved to the project directory. It contains the custom `invenio-cli` configuration for your project! 
+**Notes and Known Issues**
 
-**Known issues**:
+For now, the only available flavour is RDM (Research Data Management). In the future, there will be others, for example ILS (Integrated Library System).
 
-- Some OpenSSL versions display an error message when obtaining random numbers, but this has no incidence (as far as we can tell) on functionality. We are investigating a possible solution to raise less eyebrows for appearance sake.
+You may be prompted with `You've downloaded /home/<username>/.cookiecutters/cookiecutter-invenio-rdm before. Is it okay to delete and re-download it? [yes]: `. Type `yes` and press enter in that case. This will download the latest cookiecutter template.
+
+Some OpenSSL versions display an error message when obtaining random numbers, but this has no incidence (as far as we can tell) on functionality. We are investigating a possible solution to raise less eyebrows for appearance sake.
+
 
 ## Deploy your instance
 
-The CLI supports two deployment modes: development and *semi*-production. This document will focus on deploying a development instance. 
-However, unless specified, a *semi*-production instance could be deployed by changing the `--dev` flag to `--prod`.
+The CLI supports two deployment modes: local development and containerized *semi*-production. This document will focus on deploying a containerized *semi*-production instance (we will use the `--containers` flag throughout). To deploy for local development, replace that flag by `--local`.
 
 Before going on, let's move into the project directory:
 
 ``` console
-$ cd november-release
+$ cd december-release
 ```
 
 **Known issues**:
@@ -135,15 +134,15 @@ $ cd november-release
 ERROR:root:No flavour specified.
 ```
 
-The error message is not intuitive: it is not because no flavour was specified that there is an error! We will change it.  It just means that the folder does not contain the `.invenio` config file because the current directory is wrong: *cd into it :-)*.
+The error message is not intuitive: it is not because no flavour was specified that there is an error! We will change it. It just means that the folder does not contain the `.invenio` config file because the current directory is wrong: *cd into it :-)*.
 
 ### Build the docker images
 
-This time we will build using the `--prod` flag. This will build the images specified in the `november-release/docker-compose.full.yml`. 
-In addition, we need to add ``--pre`` in order to allow pipenv to install alpha releases, since many InvenioRDM packages are now in this phase. Be patient, the docker images might take some time to build.
+We use the `build` command with the `--containers` flag to build the images specified in the `december-release/docker-compose.full.yml`.
+In addition, we need to add ``--pre`` in order to allow `pipenv` to install alpha releases, since many InvenioRDM packages are now in this phase. Be patient, the docker images might take some time to build.
 
 ``` console
-$ invenio-cli build --pre --prod
+(your-virtualenv)$ invenio-cli build --pre --containers
 Building RDM application...
 Locking dependencies...
 Bootstrapping server...
@@ -152,14 +151,14 @@ Building applications docker image...
 Creating semi-production services...
 ```
 
-As a result, six images (November-Release, Nginx, Redis, PostgreSQL, RabbitMQ and Elasticsearch) have been built.
+As a result, six images (December-Release, Nginx, Redis, PostgreSQL, RabbitMQ and Elasticsearch) have been built.
 
 ### Setup the DB, ES and others
 
 We just need to initialize the database, the indices and so on. For this, we can use the `setup` command. Note that this command is only needed once. Afterwards, you can stop (not destroy) your instance and start again, and your data will still be there.
 
 ``` console
-$ invenio-cli setup --prod
+(your-virtualenv)$ invenio-cli setup --containers
 Setting up environment for RDM application...
 Setting up server...
 Starting containers...
@@ -171,10 +170,10 @@ Assigning superuser access to admin role...
 Stopping containers...
 ```
 
-In case that you want to wipe out the data that was there to start fresh, you can use `--force` and nuke the content!
+In case you want to wipe out the data that was there (say to start fresh), you can use `--force` and nuke the content!
 
 ``` console
-$ invenio-cli setup --prod --force
+(your-virtualenv)$ invenio-cli setup --containers --force
 Setting up environment for RDM application...
 Setting up server...
 Starting containers...
@@ -192,10 +191,10 @@ Stopping containers...
 
 ### Populate DB
 
-Let's add some content so you can interact a bit with the instance. For this you will generate 10 random demo records, using the `demo` command: 
+Let's add some content so you can interact a bit with the instance. For this you will generate 10 random demo records, using the `demo` command:
 
 ``` console
-$ invenio-cli demo --prod
+(your-virtualenv)$ invenio-cli demo --containers
 Setting up server...
 Starting containers...
 Populating instance with demo records...
@@ -205,10 +204,10 @@ Populating instance with demo records...
 
 Let's get it rolling!
 
-Once the images have been built, they just need to run. For that, the `server` command is executed. **WARNING: It is the SERVER command, NOT RUN**.
+Once the images have been built, they just need to run. For that, the `server` command is executed. **WARNING: It is the SERVER command, NOT the RUN command**.
 
 ``` console
-$ invenio-cli server --prod
+(your-virtualenv)$ invenio-cli server --containers
 Booting up server...
 Starting docker containers. It might take up to a minute.
 Containers started use --stop to stop server.
@@ -216,7 +215,7 @@ Containers started use --stop to stop server.
 
 **Known issues**:
 
-The Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)). Solving this issue depends on your OS. 
+The Elasticsearch container might crash due to lack of memory. One solution is to increase the maximum allowed allocation per process (See more [here](https://www.elastic.co/guide/en/elasticsearch/reference/6.6/docker.html)). Solving this issue depends on your OS:
 
 On Linux, add the following to ``/etc/sysctl.conf`` on your local machine (host machine):
 
@@ -233,9 +232,11 @@ screen ~/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux
 sysctl -w vm.max_map_count=262144
 ```
 
-### Have fun!
+## Use your instance: have fun!
 
-Are we done? Yes, let the fun begin... 
+Are we done? Yes, let the fun begin...
+
+### List records
 
 Let's see what is in the instance by querying the API. Using another terminal:
 
@@ -296,9 +297,11 @@ $ curl -k -XGET https://localhost/api/records/ | jq .
 ...
 ```
 
+### Create records
+
 You can create a new record using the API:
 
-``` console
+```console
 $ curl -k -XPOST -H "Content-Type: application/json" https://localhost/api/records/ -d '
 {
     "access": {
@@ -306,11 +309,15 @@ $ curl -k -XPOST -H "Content-Type: application/json" https://localhost/api/recor
         "files_restricted": "false"
     },
     "access_right": "open",
-    "contributors": [{"name": "Jon Doe"}],
-    "description": "Manual description, is not long",
+    "contributors": [{"name": "Jon Doe"}, {"name": "Ian Matyssik"}],
+    "description": "Photo-analysis of doge in crystalline structures",
     "owners": [1],
     "publication_date": "05/11/2019",
-    "title": "Manually indexed dataset"
+    "resource_type": {
+        "type": "Image",
+        "subtype": "photo"
+    },
+    "title": "Manually indexed record"
 }'
 ```
 
@@ -326,9 +333,9 @@ $ curl -k -XGET https://localhost/api/records/?q=manual | python3 -m json.tool
         "hits": [
             {
                 "created": "2019-11-06T13:05:48.479895+00:00",
-                "id": "11",
+                "id": "pv1dx-rwa61",
                 "links": {
-                    "self": "https://localhost/api/records/11"
+                    "self": "https://localhost/api/records/pv1dx-rwa61"
                 },
                 "metadata": {
                     [...]
@@ -347,13 +354,37 @@ $ curl -k -XGET https://localhost/api/records/?q=manual | python3 -m json.tool
 
 ```
 
-Alternatively, you can use the web UI. However, that is not yet supported and it might break. To use it, navigate to [*https://localhost/*](https://localhost). Note that you might need to accept the SSL exception since it's using a test certificate.
+### **NEW** Use your browser
+
+Alternatively, you can use the web UI.
+
+Navigate to [*https://localhost/search*]. Note that you might need to accept the SSL exception since it's using a test certificate.
+And visit the record page for the newly created record. You will see it has not files associated with it. Let's change that.
+
+### **NEW** Upload a file to a record
+
+For demonstration purposes, we will attach this scientific photo:
+
+INSERT PHOTO HERE
+
+Save is as snow_doge.jpg in your current directory.
+
+**WARNING** Change `pv1dx-rwa61` in the URLs below for the recid of your record.
+
+```
+curl -k -X PUT https://localhost/api/records/pv1dx-rwa61/files/snow_doge.jpg \
+        -H "Content-Type: application/octet-stream" \
+        --data-binary @snow_doge.jpg
+```
+
+This file can then be previewed on the record page and even downloaded.
+
 
 ## Configuration & Customization
 
 ### Configuration
 
-You can configure your InvenioRDM instance to best suit your needs. The `invenio.cfg` file, overrides the `config.py` variables provided by [Invenio modules](https://invenio.readthedocs.io/en/latest/general/bundles.html) and their dependencies. We will use configuring permissions as an example of how to configure your application. 
+You can configure your InvenioRDM instance to best suit your needs. The `invenio.cfg` file, overrides the `config.py` variables provided by [Invenio modules](https://invenio.readthedocs.io/en/latest/general/bundles.html) and their dependencies. We will use configuring permissions as an example of how to configure your application.
 
 For the purpose of this example, we will only allow super users to create records through the REST API. To do so, we define our own permission policy.
 
@@ -365,14 +396,14 @@ $ vim invenio.cfg
 
 Let's add the following to the file:
 
-```python  
+```python
 # imports at the top...
 from invenio_rdm_records.permissions import RDMRecordPermissionPolicy
 from invenio_records_permissions.generators import SuperUser
 
 # ...
 
-# At the end
+# At the bottom
 # Our custom Permission Policy
 class MyRecordPermissionPolicy(RDMRecordPermissionPolicy):
     can_create = [SuperUser()]
@@ -389,11 +420,11 @@ That's it configuration-wise. If we try to create a record through the API, your
 You can run the same `build` command. If you are in a hurry, you can skip locking dependencies and building the base image.
 
 ``` console
-$ invenio-cli server --prod --stop
-$ invenio-cli build --pre --prod [--skip-base --skip-lock]
-$ invenio-cli server --prod --start
+(your-virtualenv)$ invenio-cli server --containers --stop
+(your-virtualenv)$ invenio-cli build --pre --containers [--skip-base --skip-lock]
+(your-virtualenv)$ invenio-cli server --containers --start
 ```
- 
+
 Did the changes work? We are going to try to create a new record:
 
 ``` console
@@ -405,10 +436,14 @@ Did the changes work? We are going to try to create a new record:
     },
     "access_right": "open",
     "contributors": [{"name": "Jon Doe"}],
-    "description": "Manual description, is not long",
+    "description": "A Holiday Record description",
     "owners": [1],
-    "publication_date": "05/11/2019",
-    "title": "Manually indexed dataset"
+    "publication_date": "25/12/2019",
+    "resource_type": {
+        "type": "Dataset",
+        "subtype": "dataset"
+    },
+    "title": "A Holiday Record"
 }'
 ```
 
@@ -418,7 +453,7 @@ As you can see, the server could not know if we are authenticated/superuser and 
 {"message":"The server could not verify that you are authorized to access the URL requested. You either supplied the wrong credentials (e.g. a bad password), or your browser doesn't understand how to supply the credentials required.","status":401}
 ```
 
-**Advance example**:
+**Advanced example**:
 
 1- Create a user, for example using the web UI (*sign up* button).
 2- Grant admin access to it
@@ -433,13 +468,15 @@ curl -k -XPOST -H "Authorization:Bearer sHHq1K9y7a2v5doKDRSFmSFOxa1tZDHFcbs31npa
     },
     "access_right": "open",
     "contributors": [{"name": "Jon Doe"}],
-    "description": "Manual description, is not long",
+    "description": "A Holiday Record description",
     "owners": [1],
-    "publication_date": "05/11/2019",
-    "title": "Manually indexed dataset"
+    "publication_date": "25/12/2019",
+    "resource_type": {
+        "type": "Dataset",
+        "subtype": "dataset"
+    },
+    "title": "A Holiday Record"
 }'
-
-{"created":"2019-11-29T12:39:10.935947+00:00","id":"wfp37-kzp81","links":{"self":"https://localhost/api/records/wfp37-kzp81"},"metadata":{"_access":{"files_restricted":false,"metadata_restricted":false},"access_right":"open","contributors":[{"name":"Jon Doe"}],"description":"Manual description, is not long","owners":[1],"publication_date":"2019-05-11","recid":"wfp37-kzp81","title":"Manually indexed dataset"}
 ```
 
 It works!
@@ -457,7 +494,7 @@ $ cp ./path/to/new/color/logo.svg static/images/logo.svg
 Then, use the update command:
 
 ``` console
-$ invenio-cli update --prod
+(your-virtualenv)$ invenio-cli update --containers
 Updating static files...
 ```
 
@@ -470,15 +507,16 @@ Go to the browser [*https://localhost/*](https://localhost) or refresh the page.
 We have reached the end of this journey, we are going to stop the instance. Nonetheless you can keep testing and playing around with configurations!
 
 ``` console
-$ invenio-cli server --prod --stop
+(your-virtualenv)$ invenio-cli server --containers --stop
 ```
 
 ## Destroy the instance
 
-Finally, we want to destroy it. This will take us to a clean state. Note that it only destroys images, containers and volumes (the ones defined in the `november-release/docker-compose.full.yml`. ).
+Finally, we want to destroy it. This will take us to a clean state. Note that it destroys images, containers and volumes (the ones defined in the `december-release/docker-compose.full.yml`. ).
 
 Stop the application:
+
 ``` console
-$ invenio-cli destroy --prod
+(your-virtualenv)$ invenio-cli destroy --containers
 Destroying RDM application...
 ```
