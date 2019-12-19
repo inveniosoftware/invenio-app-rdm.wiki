@@ -389,7 +389,7 @@ Save it as snow_doge.jpg in your current directory.
 **WARNING** Change `pv1dx-rwa61` in the URLs below for the recid of your record.
 
 ```
-curl -k -X PUT https://localhost/api/records/pv1dx-rwa61/files/snow_doge.jpg \
+$ curl -k -X PUT https://localhost/api/records/pv1dx-rwa61/files/snow_doge.jpg \
         -H "Content-Type: application/octet-stream" \
         --data-binary @snow_doge.jpg
 ```
@@ -477,7 +477,7 @@ As you can see, the server could not know if we are authenticated/superuser and 
 3- Get a token and try to create the record again.
 
 ``` console
-curl -k -XPOST -H "Authorization:Bearer sHHq1K9y7a2v5doKDRSFmSFOxa1tZDHFcbs31npaxm1sFEt27yomLMt0ynkl" -H "Content-Type: application/json" https://localhost/api/records/ -d '
+$ curl -k -XPOST -H "Authorization:Bearer sHHq1K9y7a2v5doKDRSFmSFOxa1tZDHFcbs31npaxm1sFEt27yomLMt0ynkl" -H "Content-Type: application/json" https://localhost/api/records/ -d '
 {
     "access": {
         "metadata_restricted": "false",
