@@ -373,7 +373,7 @@ $ curl -k -XGET https://localhost/api/records/?q=doge | python3 -m json.tool
 Alternatively, you can use the web UI.
 
 Navigate to https://localhost/search . Note that you might need to accept the SSL exception since it's using a test certificate.
-And visit the record page for the newly created record. You will see it has not files associated with it. Let's change that.
+And visit the record page for the newly created record. You will see it has no files associated with it. Let's change that!
 
 ### ** NEW ** Upload a file to a record
 
