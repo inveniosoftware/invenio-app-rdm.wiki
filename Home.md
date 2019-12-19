@@ -339,7 +339,7 @@ $ curl -k -XPOST -H "Content-Type: application/json" https://localhost/api/recor
 And then search for it:
 
 ``` console
-$ curl -k -XGET https://localhost/api/records/?q=manual | python3 -m json.tool
+$ curl -k -XGET https://localhost/api/records/?q=doge | python3 -m json.tool
 {
     "aggregations": {
         [...]
@@ -347,7 +347,7 @@ $ curl -k -XGET https://localhost/api/records/?q=manual | python3 -m json.tool
     "hits": {
         "hits": [
             {
-                "created": "2019-11-06T13:05:48.479895+00:00",
+                "created": "2019-12-19T13:05:48.479895+00:00",
                 "id": "pv1dx-rwa61",
                 "links": {
                     "self": "https://localhost/api/records/pv1dx-rwa61"
@@ -357,16 +357,15 @@ $ curl -k -XGET https://localhost/api/records/?q=manual | python3 -m json.tool
                     "title": "Manually indexed dataset"
                 },
                 "revision": 0,
-                "updated": "2019-11-06T13:05:48.479900+00:00"
+                "updated": "2019-12-19T13:05:48.479900+00:00"
             }
         ],
         "total": 1
     },
     "links": {
-        "self": "https://localhost/api/records/?sort=bestmatch&q=manual&size=10&page=1"
+        "self": "https://localhost/api/records/?sort=bestmatch&q=doge&size=10&page=1"
     }
 }
-
 ```
 
 ### ** NEW ** Use your browser
