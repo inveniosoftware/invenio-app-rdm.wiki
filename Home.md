@@ -354,7 +354,7 @@ $ curl -k -XGET https://localhost/api/records/?q=doge | python3 -m json.tool
                 },
                 "metadata": {
                     [...]
-                    "title": "Manually indexed dataset"
+                    "title": "Manually indexed record"
                 },
                 "revision": 0,
                 "updated": "2019-12-19T13:05:48.479900+00:00"
