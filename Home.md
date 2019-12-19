@@ -243,8 +243,23 @@ Let's see what is in the instance by querying the API. Using another terminal:
 $ curl -k -XGET https://localhost/api/records/ | python3 -m json.tool
 {
     "aggregations": {
-        "keywords": {
-            "buckets": [],
+        "access_right": {
+            "buckets": [
+                {
+                    "doc_count": 10,
+                    "key": "open"
+                }
+            ],
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0
+        },
+        "resource_type": {
+            "buckets": [
+                {
+                    "doc_count": 10,
+                    "key": "Dataset"
+                }
+            ],
             "doc_count_error_upper_bound": 0,
             "sum_other_doc_count": 0
         }
@@ -252,10 +267,11 @@ $ curl -k -XGET https://localhost/api/records/ | python3 -m json.tool
     "hits": {
         "hits": [
             {
-                "created": "2019-11-29T10:51:45.764653+00:00",
-                "id": "1f3am-ys937",
+                "created": "2019-12-19T20:15:29.167218+00:00",
+                "id": "s2pwq-mzw48",
                 "links": {
-                    "self": "https://localhost/api/records/1f3am-ys937"
+                    "files": "https://localhost/api/records/s2pwq-mzw48/files",
+                    "self": "https://localhost/api/records/s2pwq-mzw48"
                 },
                 "metadata": {
                     "_access": {
@@ -265,23 +281,23 @@ $ curl -k -XGET https://localhost/api/records/ | python3 -m json.tool
                     "access_right": "open",
                     "contributors": [
                         {
-                            "name": "Joshua Schultz"
+                            "name": "Jeanne Jones"
                         }
                     ],
-                    "description": "grow real-time methodologies",
+                    "description": "repurpose robust eyeballs",
                     "owners": [
                         1
                     ],
-                    "publication_date": "1976-06-03",
-                    "recid": "1f3am-ys937",
+                    "publication_date": "2009-12-30",
+                    "recid": "s2pwq-mzw48",
                     "resource_type": {
                         "subtype": "dataset",
                         "type": "Dataset"
                     },
-                    "title": "Avery-Jacobson's dataset"
+                    "title": "Rodriguez Group's dataset"
                 },
                 "revision": 0,
-                "updated": "2019-11-29T10:51:45.764657+00:00"
+                "updated": "2019-12-19T20:15:29.167224+00:00"
             },
   ...
 }
