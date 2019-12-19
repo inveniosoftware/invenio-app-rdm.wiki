@@ -23,7 +23,7 @@ You can install and manage your InvenioRDM instance by using the Invenio CLI, ap
 $ pipenv install --pre invenio-cli
 ```
 
-*Note: The CLI is still in alpha release. This release's version is **v1.0.0a7**.*
+*Note: The CLI is still in alpha release. This release's version is **v1.0.0a8**.*
 
 **Known Issue**: If you are installing `invenio-cli` globally (e.g., pipx), some of the commands below in `--local` mode will not be found because they are not in the same virtualenv. We are investigating how to best remedy this. However, for the purposes of this installation guide, we use the `--containers` mode which doesn't face this issue.
 
