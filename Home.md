@@ -48,7 +48,7 @@ The CLI will require the following data:
 
 It will generate a test private key.
 
-Enable your virtualenv or use `pipenv run` then run the `init` command. You will want to run all the commands from here on out in this virtualenv:
+Enable your virtualenv then run the `init` command. You will want to run all the commands from here on out in this virtualenv:
 
 ``` console
 $ pipenv shell
@@ -151,6 +151,17 @@ Creating services...
 ```
 
 As a result, six images (December-Release, Nginx, Redis, PostgreSQL, RabbitMQ and Elasticsearch) have been built.
+
+If you are building with the `--local` option, you will want to make sure your assets are built at this point. Run:
+
+```console
+(your-virtualenv)$ pipenv run invenio collect --verbose
+# output ignored because large
+(your-virtualenv)$ pipenv run invenio webpack buildall
+# output ignored because large
+```
+
+**Known issue**: This approach has to be used because of a known issue with virtualenv crossing that prevents  `invenio-cli assets` from being used.
 
 ### Setup the DB, ES and others
 
