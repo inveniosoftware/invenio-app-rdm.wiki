@@ -484,7 +484,7 @@ As you can see, the server could not know if we are authenticated/superuser and 
 **Advanced example**:
 
 1- Create a user, for example using the web UI (*sign up* button).
-2- Grant admin access to it
+2- Grant admin access to it. In order to perform this step you can use the `invenio` command line with the `access` command. However, we are working on improving the user experience when carrying out this step.
 3- Get a token and try to create the record again.
 
 ``` console
