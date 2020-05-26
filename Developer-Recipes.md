@@ -1,1 +1,59 @@
 A collection of developer recipes for working with InvenioRDM.
+
+# Development Setup
+
+## RDM Instance development
+
+In order to develop locally your RDM instance you need to follow the steps
+below:
+
+1. Cookiecutter a new instance and run:
+```console
+export FLASK_ENV=development
+invenio-cli install
+invenio-cli update
+invenio-cli services
+invenio-cli demo
+```
+2. In one terminal  run:
+``` console
+export FLASK_ENV=development
+invenio-cli run
+```
+3. In another terminal run:
+``` console
+export FLASK_ENV=development
+invenio webpack run start
+```
+
+*NOTE*: Setting `FLASK_ENV=development` is important as it will force invenio
+webpack to symlink your assets instead of copying them over. Therefore, webpack
+can watch and live reload your assets.
+
+## Invenio react libraries development
+
+In order to developm locally an Invenio react module, e.g react-invenio-deposit
+you need to follow the steps below:
+
+1. Setup your instance for local development as described in
+[RDM Instance development](#rdm-instance-development)
+2. Go to you local repo of `react-invenio-deposit` and run the commands:
+```console
+npm run link-dist && npm run watch
+```
+3. Go to your `<path-to-yout-virtualenv>/var/instance/assets/node_modules`
+folder and run:
+```console
+npm link react-invenio-deposit
+```
+
+4. In 2 different terminals, run the commands
+```console
+# Terminal 1
+invenio webpack run start
+# Terminal 2
+invenio-cli run
+```
+
+*NOTE*: Follow the exact same steps for developing other Invenio react modules
+like **react-invenio-forms**.
