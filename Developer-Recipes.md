@@ -9,31 +9,31 @@ below:
 
 1. Cookiecutter a new instance and run:
 ```console
-export FLASK_ENV=development
-invenio-cli install
-invenio-cli update
-invenio-cli services
-invenio-cli demo
+$ export FLASK_ENV=development
+$ invenio-cli install
+$ invenio-cli update
+$ invenio-cli services
+$ invenio-cli demo
 ```
 2. In one terminal  run:
 ``` console
-export FLASK_ENV=development
-invenio-cli run
+$ export FLASK_ENV=development
+$ invenio-cli run
 ```
 3. In another terminal run:
 ``` console
-export FLASK_ENV=development
-invenio webpack run start
+$ export FLASK_ENV=development
+$ invenio webpack run start
 ```
 
-*NOTE*: Setting `FLASK_ENV=development` is important as it will force invenio
-webpack to symlink your assets instead of copying them over. Therefore, webpack
-can watch and live reload your assets.
+**NOTE**: Exporting `FLASK_ENV=development` is important as it will force
+invenio webpack to symlink your assets instead of copying them over. Therefore,
+webpack can watch and live reload your assets.
 
 ## Invenio react libraries development
 
-In order to developm locally an Invenio react module, e.g react-invenio-deposit
-you need to follow the steps below:
+In order to developm locally an Invenio react module, e.g
+**react-invenio-deposit** you need to follow the steps below:
 
 1. Setup your instance for local development as described in
 [RDM Instance development](#rdm-instance-development)
@@ -47,13 +47,17 @@ folder and run:
 npm link react-invenio-deposit
 ```
 
-4. In 2 different terminals, run the commands
+4. In 2 different terminals, run the commands:
+
+Terminal 1
 ```console
-# Terminal 1
-invenio webpack run start
-# Terminal 2
-invenio-cli run
+$ invenio webpack run start
 ```
 
-*NOTE*: Follow the exact same steps for developing other Invenio react modules
+Terminal 2
+```console
+$ invenio-cli run
+```
+
+**NOTE**: Follow the exact same steps for developing other Invenio react modules
 like **react-invenio-forms**.
