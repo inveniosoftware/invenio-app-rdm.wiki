@@ -1,1 +1,1 @@
-# Developer Recipes
+A collection of developer recipes for working with InvenioRDM.
