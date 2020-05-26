@@ -39,12 +39,12 @@ In order to developm locally an Invenio react module, e.g
 [RDM Instance development](#rdm-instance-development)
 2. Go to you local repo of `react-invenio-deposit` and run the commands:
 ```console
-npm run link-dist && npm run watch
+$ npm run link-dist && npm run watch
 ```
 3. Go to your `<path-to-yout-virtualenv>/var/instance/assets/node_modules`
 folder and run:
 ```console
-npm link react-invenio-deposit
+$ npm link react-invenio-deposit
 ```
 
 4. In 2 different terminals, run the commands:
