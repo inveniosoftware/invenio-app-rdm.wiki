@@ -17,7 +17,8 @@ $ invenio-cli demo
 ```
 2. In one terminal  run:
 ``` console
-$ export FLASK_ENV=development
+# you don't need to export FLASK_ENV=development 
+# here since invenio-cli does it for you
 $ invenio-cli run
 ```
 3. In another terminal run:
