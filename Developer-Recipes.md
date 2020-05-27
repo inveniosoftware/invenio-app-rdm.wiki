@@ -34,12 +34,13 @@ In order to develop locally an Invenio react module, e.g
 1. Setup your instance for local development as described in
 [RDM Instance development](#rdm-instance-development)
 
-2. Setup your local repository (we choose `react-invenio-deposit` for the example, but replace it by the repository of your choice):
+2. Setup your local react repository (we choose `react-invenio-deposit` for the example, but replace it by the repository of your choice):
 
 ```console
 $ git clone git@github.com:inveniosoftware/react-invenio-deposit
 $ cd react-invenio-deposit
 $ npm install
+$ npm run-script build
 ```
 
 3. Link the distribution and rebuild it on code changes:
@@ -61,4 +62,4 @@ $ invenio webpack run start
 ```
 
 **NOTE**: Follow the exact same steps for developing other Invenio react modules
-like **react-invenio-forms**.
+like **react-invenio-forms** for instance.
