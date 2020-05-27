@@ -33,7 +33,7 @@ webpack can watch and live reload your assets.
 
 ## Invenio react libraries development
 
-In order to developm locally an Invenio react module, e.g
+In order to develop locally an Invenio react module, e.g
 **react-invenio-deposit** you need to follow the steps below:
 
 1. Setup your instance for local development as described in
