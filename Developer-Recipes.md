@@ -38,7 +38,7 @@ In order to develop locally an Invenio react module, e.g
 
 1. Setup your instance for local development as described in
 [RDM Instance development](#rdm-instance-development)
-2. Go to you local repo of `react-invenio-deposit` and run the commands:
+2. Go to your local repo of `react-invenio-deposit` (`git clone git@github.com:inveniosoftware/react-invenio-deposit` if you haven't cloned it) and run the commands:
 ```console
 $ npm run link-dist && npm run watch
 ```
