@@ -13,11 +13,14 @@ $ invenio-cli update
 $ invenio-cli services
 $ invenio-cli demo
 ```
-2. In one terminal  run:
+2. In the sane terminal run:
 ``` console
-# you don't need to export FLASK_ENV=development 
-# here since invenio-cli does it for you
 $ invenio-cli run
+```
+3. In another terminal run:
+``` console
+$ export FLASK_ENV=development
+$ invenio webpack run start
 ```
 
 **NOTE**: Exporting `FLASK_ENV=development` is important as it will force
