@@ -9,7 +9,6 @@ below:
 ```console
 $ export FLASK_ENV=development
 $ invenio-cli install
-$ invenio-cli update
 $ invenio-cli services
 $ invenio-cli demo
 ```
@@ -19,13 +18,14 @@ $ invenio-cli run
 ```
 3. In another terminal run:
 ``` console
-$ export FLASK_ENV=development
 $ invenio webpack run start
 ```
 
 **NOTE**: Exporting `FLASK_ENV=development` is important as it will force
 invenio webpack to symlink your assets instead of copying them over. Therefore,
-webpack can watch and live reload your assets.
+webpack can watch and live reload your assets. Before you run one of the
+invenio-cli commands `install` or `update` you **MUST** ensure that in your
+terminal the `FLASK_ENV` variable is set to `development`!
 
 ## Invenio react libraries development
 
@@ -41,10 +41,10 @@ In order to develop locally an Invenio react module, e.g
 $ git clone git@github.com:inveniosoftware/react-invenio-deposit
 $ cd react-invenio-deposit
 $ npm install
-$ npm run-script build
+$ npm run build
 ```
 
-3. Link the distribution and rebuild it on code changes:
+3. Link the distribution and watch code changes:
 
 ```console
 $ npm run link-dist && npm run watch
