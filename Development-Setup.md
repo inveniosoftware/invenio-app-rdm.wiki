@@ -12,7 +12,7 @@ $ invenio-cli install
 $ invenio-cli services
 $ invenio-cli demo
 ```
-2. In the sane terminal run:
+2. In the same terminal run:
 ``` console
 $ invenio-cli run
 ```
