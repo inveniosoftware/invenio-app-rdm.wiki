@@ -56,7 +56,8 @@ $ npm run link-dist && npm run watch
 $ npm link react-invenio-deposit
 ```
 
-5. Back in your instance's root folder with its virtualenv activated, run:
+5. Back in your instance's root folder with its virtualenv activated, stop and
+run again:
 
 ```console
 $ invenio webpack run start
