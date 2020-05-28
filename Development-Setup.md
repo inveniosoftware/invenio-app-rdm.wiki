@@ -18,6 +18,7 @@ $ invenio-cli run
 ```
 3. In another terminal run:
 ``` console
+$ export FLASK_ENV=development
 $ invenio webpack run start
 ```
 
@@ -60,6 +61,7 @@ $ npm link react-invenio-deposit
 run again:
 
 ```console
+$ export FLASK_ENV=development
 $ invenio webpack run start
 ```
 
