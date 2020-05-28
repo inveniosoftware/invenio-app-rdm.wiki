@@ -1,6 +1,4 @@
-A collection of developer recipes for working with InvenioRDM.
-
-# Development Setup
+A collection of recipes for developers of InvenioRDM.
 
 ## RDM Instance development
 
