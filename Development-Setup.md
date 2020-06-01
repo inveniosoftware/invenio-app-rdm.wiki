@@ -18,6 +18,7 @@ $ invenio-cli run
 ```
 3. In another terminal run:
 ``` console
+$ pipenv shell
 $ export FLASK_ENV=development
 $ invenio webpack run start
 ```
